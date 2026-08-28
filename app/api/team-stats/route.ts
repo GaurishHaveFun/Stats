@@ -1,20 +1,33 @@
 import { NextResponse } from "next/server";
 
 import {
+  getDrives,
   getGameAdvancedSeries,
+  getGamesTeams,
   getReturningProduction,
   getSeasonAdvanced,
+  getSeasonStats,
   getTeamGames,
 } from "@/lib/cfbd";
 import type {
+  DriveRow,
+  EfficiencyStat,
   ExplosivenessStat,
+  FieldPositionStat,
+  FinishingDrivesStat,
   Game,
+  GameAdvancedStats,
+  GamesTeamsRow,
   PassingDownsStat,
   PowerSuccessStat,
   RankInfo,
+  ReturningProduction,
   ReturningProductionStat,
+  SeasonAdvancedStats,
+  SeasonStatRow,
   SeriesPoint,
   TeamStatsPayload,
+  TurnoversStat,
 } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -22,8 +35,14 @@ export const dynamic = "force-dynamic";
 const DEFAULT_TEAM = "Georgia";
 const DEFAULT_YEAR = 2025;
 
-function rankOf(values: { team: string; value: number }[], team: string): RankInfo | null {
-  const sorted = [...values].sort((a, b) => b.value - a.value);
+function rankOf(
+  values: { team: string; value: number }[],
+  team: string,
+  opts: { lowerIsBetter?: boolean } = {},
+): RankInfo | null {
+  const sorted = [...values].sort((a, b) =>
+    opts.lowerIsBetter ? a.value - b.value : b.value - a.value,
+  );
   const index = sorted.findIndex((row) => row.team === team);
   if (index === -1 || sorted.length === 0) return null;
   const total = sorted.length;
@@ -32,10 +51,57 @@ function rankOf(values: { team: string; value: number }[], team: string): RankIn
   return { rank, total, percentile };
 }
 
-async function buildReturningProduction(
-  year: number,
+/** Per-game (offense === team) drive aggregates, keyed by gameId: average
+ * starting field position, and finishing-drives (scoring-opportunity) stats.
+ * A drive counts as a "scoring opportunity" if it reached inside the
+ * opponent's 40 at any point — approximated as min(start, end) <= 40, since
+ * CFBD only precomputes the exact figure at the season level. */
+function summarizeDrivesByGame(
+  drives: DriveRow[],
   team: string,
-): Promise<ReturningProductionStat> {
+): Map<number, { averageStart: number | null; opportunities: number; points: number }> {
+  const byGame = new Map<number, DriveRow[]>();
+  for (const d of drives) {
+    if (d.offense !== team) continue;
+    const list = byGame.get(d.gameId) ?? [];
+    list.push(d);
+    byGame.set(d.gameId, list);
+  }
+
+  const out = new Map<
+    number,
+    { averageStart: number | null; opportunities: number; points: number }
+  >();
+  for (const [gameId, gameDrives] of byGame) {
+    const starts = gameDrives
+      .map((d) => d.startYardsToGoal)
+      .filter((v): v is number => typeof v === "number");
+    const averageStart = starts.length
+      ? starts.reduce((a, b) => a + b, 0) / starts.length
+      : null;
+
+    let opportunities = 0;
+    let points = 0;
+    for (const d of gameDrives) {
+      const vals = [d.startYardsToGoal, d.endYardsToGoal].filter(
+        (v): v is number => typeof v === "number",
+      );
+      if (!vals.length || Math.min(...vals) > 40) continue;
+      opportunities += 1;
+      if (d.driveResult === "TD") points += 7;
+      else if (d.driveResult === "FG") points += 3;
+    }
+
+    out.set(gameId, { averageStart, opportunities, points });
+  }
+  return out;
+}
+
+function buildReturningProduction(
+  team: string,
+  teamRows: ReturningProduction[],
+  leagueRows: ReturningProduction[],
+): ReturningProductionStat {
   const empty: ReturningProductionStat = {
     available: false,
     percentPPA: null,
@@ -45,11 +111,6 @@ async function buildReturningProduction(
     usage: null,
     rank: null,
   };
-
-  const [teamRows, leagueRows] = await Promise.all([
-    getReturningProduction(year, team).catch(() => []),
-    getReturningProduction(year).catch(() => []),
-  ]);
 
   const row = teamRows[0];
   if (!row || typeof row.percentPPA !== "number") return empty;
@@ -72,13 +133,12 @@ async function buildReturningProduction(
   };
 }
 
-async function buildPassingDowns(year: number, team: string): Promise<PassingDownsStat> {
-  const [teamSeason, leagueSeason, gameSeries] = await Promise.all([
-    getSeasonAdvanced(year, team).catch(() => []),
-    getSeasonAdvanced(year).catch(() => []),
-    getGameAdvancedSeries(year, team).catch(() => []),
-  ]);
-
+function buildPassingDowns(
+  team: string,
+  teamSeason: SeasonAdvancedStats[],
+  leagueSeason: SeasonAdvancedStats[],
+  gameSeries: GameAdvancedStats[],
+): PassingDownsStat {
   const row = teamSeason[0];
   const successRate = row?.offense?.passingDowns?.successRate ?? null;
   const standardDownsSuccessRate = row?.offense?.standardDowns?.successRate ?? null;
@@ -111,13 +171,12 @@ async function buildPassingDowns(year: number, team: string): Promise<PassingDow
   };
 }
 
-async function buildPowerSuccess(year: number, team: string): Promise<PowerSuccessStat> {
-  const [teamSeason, leagueSeason, gameSeries] = await Promise.all([
-    getSeasonAdvanced(year, team).catch(() => []),
-    getSeasonAdvanced(year).catch(() => []),
-    getGameAdvancedSeries(year, team).catch(() => []),
-  ]);
-
+function buildPowerSuccess(
+  team: string,
+  teamSeason: SeasonAdvancedStats[],
+  leagueSeason: SeasonAdvancedStats[],
+  gameSeries: GameAdvancedStats[],
+): PowerSuccessStat {
   const row = teamSeason[0];
   const successRate = row?.offense?.powerSuccess ?? null;
 
@@ -145,22 +204,23 @@ async function buildPowerSuccess(year: number, team: string): Promise<PowerSucce
   };
 }
 
-async function buildExplosiveness(year: number, team: string): Promise<ExplosivenessStat> {
-  const [teamSeason, leagueSeason, gameSeries] = await Promise.all([
-    getSeasonAdvanced(year, team).catch(() => []),
-    getSeasonAdvanced(year).catch(() => []),
-    getGameAdvancedSeries(year, team).catch(() => []),
-  ]);
-
+function buildExplosiveness(
+  team: string,
+  teamSeason: SeasonAdvancedStats[],
+  leagueSeason: SeasonAdvancedStats[],
+  gameSeries: GameAdvancedStats[],
+): ExplosivenessStat {
   const row = teamSeason[0];
   const explosivenessValue = row?.offense?.explosiveness ?? null;
 
-  const rank = rankOf(
-    leagueSeason
-      .filter((r) => typeof r?.offense?.explosiveness === "number")
-      .map((r) => ({ team: r.team, value: r.offense.explosiveness as number })),
-    team,
-  );
+  const leagueValues = leagueSeason
+    .filter((r) => typeof r?.offense?.explosiveness === "number")
+    .map((r) => ({ team: r.team, value: r.offense.explosiveness as number }));
+
+  const rank = rankOf(leagueValues, team);
+  const leagueAverage = leagueValues.length
+    ? leagueValues.reduce((sum, r) => sum + r.value, 0) / leagueValues.length
+    : null;
 
   const series: SeriesPoint[] = gameSeries
     .filter((g) => typeof g?.offense?.explosiveness === "number")
@@ -174,6 +234,176 @@ async function buildExplosiveness(year: number, team: string): Promise<Explosive
   return {
     available: explosivenessValue !== null || series.length > 0,
     explosiveness: explosivenessValue,
+    leagueAverage,
+    rank,
+    series,
+  };
+}
+
+function buildEfficiency(
+  team: string,
+  teamSeason: SeasonAdvancedStats[],
+  leagueSeason: SeasonAdvancedStats[],
+  gameSeries: GameAdvancedStats[],
+): EfficiencyStat {
+  const row = teamSeason[0];
+  const successRate = row?.offense?.successRate ?? null;
+
+  const rank = rankOf(
+    leagueSeason
+      .filter((r) => typeof r?.offense?.successRate === "number")
+      .map((r) => ({ team: r.team, value: r.offense.successRate as number })),
+    team,
+  );
+
+  const series: SeriesPoint[] = gameSeries
+    .filter((g) => typeof g?.offense?.successRate === "number")
+    .sort((a, b) => a.week - b.week)
+    .map((g) => ({
+      week: g.week,
+      opponent: g.opponent ?? null,
+      value: g.offense.successRate as number,
+    }));
+
+  return {
+    available: successRate !== null || series.length > 0,
+    successRate,
+    rank,
+    series,
+  };
+}
+
+function buildFieldPosition(
+  team: string,
+  teamSeason: SeasonAdvancedStats[],
+  leagueSeason: SeasonAdvancedStats[],
+  games: Game[],
+  drives: DriveRow[],
+): FieldPositionStat {
+  const row = teamSeason[0];
+  const averageStart = row?.offense?.fieldPosition?.averageStart ?? null;
+
+  const rank = rankOf(
+    leagueSeason
+      .filter((r) => typeof r?.offense?.fieldPosition?.averageStart === "number")
+      .map((r) => ({ team: r.team, value: r.offense.fieldPosition.averageStart as number })),
+    team,
+    { lowerIsBetter: true },
+  );
+
+  const byGame = summarizeDrivesByGame(drives, team);
+  const series: SeriesPoint[] = games
+    .filter((g) => g.completed && byGame.get(g.id)?.averageStart != null)
+    .sort((a, b) => a.week - b.week)
+    .map((g) => ({
+      week: g.week,
+      opponent: g.homeTeam === team ? g.awayTeam : g.homeTeam,
+      value: byGame.get(g.id)!.averageStart as number,
+    }));
+
+  return {
+    available: averageStart !== null || series.length > 0,
+    averageStart,
+    rank,
+    series,
+  };
+}
+
+function buildFinishingDrives(
+  team: string,
+  teamSeason: SeasonAdvancedStats[],
+  leagueSeason: SeasonAdvancedStats[],
+  games: Game[],
+  drives: DriveRow[],
+): FinishingDrivesStat {
+  const row = teamSeason[0];
+  const scoringOpportunities = row?.offense?.totalOpportunies ?? null;
+  const pointsPerOpportunity = row?.offense?.pointsPerOpportunity ?? null;
+
+  const leagueValues = leagueSeason
+    .filter((r) => typeof r?.offense?.pointsPerOpportunity === "number")
+    .map((r) => ({ team: r.team, value: r.offense.pointsPerOpportunity as number }));
+
+  const rank = rankOf(leagueValues, team);
+  const leagueAveragePointsPerOpportunity = leagueValues.length
+    ? leagueValues.reduce((sum, r) => sum + r.value, 0) / leagueValues.length
+    : null;
+
+  const byGame = summarizeDrivesByGame(drives, team);
+  const series: SeriesPoint[] = games
+    .filter((g) => g.completed && (byGame.get(g.id)?.opportunities ?? 0) > 0)
+    .sort((a, b) => a.week - b.week)
+    .map((g) => {
+      const stats = byGame.get(g.id)!;
+      return {
+        week: g.week,
+        opponent: g.homeTeam === team ? g.awayTeam : g.homeTeam,
+        value: stats.points / stats.opportunities,
+      };
+    });
+
+  return {
+    available:
+      scoringOpportunities !== null || pointsPerOpportunity !== null || series.length > 0,
+    scoringOpportunities,
+    pointsPerOpportunity,
+    leagueAveragePointsPerOpportunity,
+    rank,
+    series,
+  };
+}
+
+function buildTurnovers(
+  team: string,
+  seasonStats: SeasonStatRow[],
+  leagueSeasonStats: SeasonStatRow[],
+  games: Game[],
+  gamesTeams: GamesTeamsRow[],
+): TurnoversStat {
+  const turnoversRow = seasonStats.find((r) => r.statName === "turnovers");
+  const turnoversForcedRow = seasonStats.find((r) => r.statName === "turnoversOpponent");
+
+  const turnovers = typeof turnoversRow?.statValue === "number" ? turnoversRow.statValue : null;
+  const turnoversForced =
+    typeof turnoversForcedRow?.statValue === "number" ? turnoversForcedRow.statValue : null;
+  const margin =
+    turnovers !== null && turnoversForced !== null ? turnoversForced - turnovers : null;
+
+  const giveaways = new Map<string, number>();
+  const takeaways = new Map<string, number>();
+  for (const row of leagueSeasonStats) {
+    if (typeof row.statValue !== "number") continue;
+    if (row.statName === "turnovers") giveaways.set(row.team, row.statValue);
+    else if (row.statName === "turnoversOpponent") takeaways.set(row.team, row.statValue);
+  }
+  const rank = rankOf(
+    [...giveaways.keys()]
+      .filter((t) => takeaways.has(t))
+      .map((t) => ({ team: t, value: (takeaways.get(t) as number) - (giveaways.get(t) as number) })),
+    team,
+  );
+
+  const gameById = new Map(games.map((g) => [g.id, g]));
+  const series: SeriesPoint[] = gamesTeams
+    .map((row): SeriesPoint | null => {
+      const game = gameById.get(row.id);
+      if (!game || !game.completed) return null;
+      const mine = row.teams.find((t) => t.team === team);
+      const opp = row.teams.find((t) => t.team !== team);
+      if (!mine || !opp) return null;
+      const mineVal = Number(mine.stats.find((s) => s.category === "turnovers")?.stat);
+      const oppVal = Number(opp.stats.find((s) => s.category === "turnovers")?.stat);
+      if (Number.isNaN(mineVal) || Number.isNaN(oppVal)) return null;
+      return { week: game.week, opponent: opp.team, value: oppVal - mineVal };
+    })
+    .filter((p): p is SeriesPoint => p !== null)
+    .sort((a, b) => a.week - b.week);
+
+  return {
+    available: turnovers !== null || turnoversForced !== null || series.length > 0,
+    turnovers,
+    turnoversForced,
+    margin,
     rank,
     series,
   };
@@ -186,15 +416,44 @@ export async function GET(request: Request) {
   const year = Number.isFinite(yearParam) && yearParam > 1900 ? yearParam : DEFAULT_YEAR;
 
   try {
-    const games = await getTeamGames(year, team).catch(() => [] as Game[]);
+    // Each unique CFBD endpoint+params combo is fetched exactly once here and
+    // shared across every stat builder below (they used to each fetch their
+    // own copy of e.g. getSeasonAdvanced(year, team), multiplying identical
+    // network round-trips on a cold cache).
+    const [
+      games,
+      teamReturning,
+      leagueReturning,
+      teamSeason,
+      leagueSeason,
+      gameSeries,
+      seasonStats,
+      leagueSeasonStats,
+      drives,
+      gamesTeams,
+    ] = await Promise.all([
+      getTeamGames(year, team).catch(() => [] as Game[]),
+      getReturningProduction(year, team).catch(() => []),
+      getReturningProduction(year).catch(() => []),
+      getSeasonAdvanced(year, team).catch(() => []),
+      getSeasonAdvanced(year).catch(() => []),
+      getGameAdvancedSeries(year, team).catch(() => []),
+      getSeasonStats(year, team).catch(() => []),
+      getSeasonStats(year).catch(() => []),
+      getDrives(year, team).catch(() => []),
+      getGamesTeams(year, team).catch(() => []),
+    ]);
+
     const gamesPlayed = games.filter((g) => g.completed).length;
 
-    const [returningProduction, passingDowns, powerSuccess, explosiveness] = await Promise.all([
-      buildReturningProduction(year, team),
-      buildPassingDowns(year, team),
-      buildPowerSuccess(year, team),
-      buildExplosiveness(year, team),
-    ]);
+    const returningProduction = buildReturningProduction(team, teamReturning, leagueReturning);
+    const passingDowns = buildPassingDowns(team, teamSeason, leagueSeason, gameSeries);
+    const powerSuccess = buildPowerSuccess(team, teamSeason, leagueSeason, gameSeries);
+    const explosiveness = buildExplosiveness(team, teamSeason, leagueSeason, gameSeries);
+    const efficiency = buildEfficiency(team, teamSeason, leagueSeason, gameSeries);
+    const fieldPosition = buildFieldPosition(team, teamSeason, leagueSeason, games, drives);
+    const finishingDrives = buildFinishingDrives(team, teamSeason, leagueSeason, games, drives);
+    const turnovers = buildTurnovers(team, seasonStats, leagueSeasonStats, games, gamesTeams);
 
     const payload: TeamStatsPayload = {
       team,
@@ -204,6 +463,10 @@ export async function GET(request: Request) {
       passingDowns,
       powerSuccess,
       explosiveness,
+      efficiency,
+      fieldPosition,
+      finishingDrives,
+      turnovers,
     };
 
     return NextResponse.json(payload);

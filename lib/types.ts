@@ -48,9 +48,25 @@ export interface SeasonDowns {
 export interface SeasonAdvancedSide {
   powerSuccess: number | null;
   explosiveness: number | null;
+  successRate: number | null;
   standardDowns: SeasonDowns;
   passingDowns: SeasonDowns;
+  fieldPosition: {
+    averageStart: number | null;
+    averagePredictedPoints: number | null;
+  };
+  totalOpportunies: number | null;
+  pointsPerOpportunity: number | null;
   [key: string]: unknown;
+}
+
+/** `/stats/season?year=[&team=]` — one row per (team, statName). */
+export interface SeasonStatRow {
+  season: number;
+  team: string;
+  conference: string | null;
+  statName: string;
+  statValue: number;
 }
 
 /** `/stats/season/advanced?year=[&team=]` */
@@ -124,6 +140,29 @@ export interface Play {
   ppa?: number | null;
 }
 
+/** `/drives?year=&seasonType=regular&team=` (subset of fields we use) */
+export interface DriveRow {
+  id: string;
+  gameId: number;
+  offense: string;
+  defense: string;
+  startYardsToGoal: number | null;
+  endYardsToGoal: number | null;
+  driveResult: string;
+  [key: string]: unknown;
+}
+
+/** `/games/teams?year=&seasonType=regular&team=` */
+export interface GamesTeamsRow {
+  id: number;
+  teams: {
+    team: string;
+    homeAway: "home" | "away";
+    points: number | null;
+    stats: { category: string; stat: string }[];
+  }[];
+}
+
 /* ------------------------------------------------------------------ */
 /* Derived dashboard payload (`/api/team-stats`)                       */
 /* ------------------------------------------------------------------ */
@@ -172,6 +211,43 @@ export interface ExplosivenessStat {
   available: boolean;
   /** Season offense.explosiveness (IsoPPP) */
   explosiveness: number | null;
+  /** Mean offense.explosiveness across all FBS teams this season, for scale context. */
+  leagueAverage: number | null;
+  rank: RankInfo | null;
+  series: SeriesPoint[];
+}
+
+export interface FieldPositionStat {
+  available: boolean;
+  /** yards-to-opponent-goal; LOWER is better. */
+  averageStart: number | null;
+  rank: RankInfo | null;
+  series: SeriesPoint[];
+}
+
+export interface EfficiencyStat {
+  available: boolean;
+  /** Season offense.successRate (overall, not split by down type) */
+  successRate: number | null;
+  rank: RankInfo | null;
+  series: SeriesPoint[];
+}
+
+export interface FinishingDrivesStat {
+  available: boolean;
+  scoringOpportunities: number | null;
+  pointsPerOpportunity: number | null;
+  /** Mean offense.pointsPerOpportunity across all FBS teams this season, for scale context. */
+  leagueAveragePointsPerOpportunity: number | null;
+  rank: RankInfo | null;
+  series: SeriesPoint[];
+}
+
+export interface TurnoversStat {
+  available: boolean;
+  turnovers: number | null;
+  turnoversForced: number | null;
+  margin: number | null;
   rank: RankInfo | null;
   series: SeriesPoint[];
 }
@@ -184,6 +260,10 @@ export interface TeamStatsPayload {
   passingDowns: PassingDownsStat;
   powerSuccess: PowerSuccessStat;
   explosiveness: ExplosivenessStat;
+  efficiency: EfficiencyStat;
+  fieldPosition: FieldPositionStat;
+  finishingDrives: FinishingDrivesStat;
+  turnovers: TurnoversStat;
 }
 
 /* ------------------------------------------------------------------ */
@@ -216,6 +296,13 @@ export interface StandardVsPassingDownsBacktest {
   by_season: SeasonWinRateRow[];
 }
 
+export interface EfficiencyBacktest {
+  methodology: string;
+  games_analyzed: number;
+  win_rate: number;
+  by_season: SeasonWinRateRow[];
+}
+
 export interface PowerSuccessBacktest {
   methodology: string;
   games_analyzed: number;
@@ -242,12 +329,39 @@ export interface EfficiencyVsExplosivenessCrosstab {
   won_neither: CrosstabBucket;
 }
 
+export interface FiveFactorTeamResult {
+  win_rate: number;
+  games: number;
+  by_season: SeasonWinRateRow[];
+}
+
+export interface FiveFactorResult {
+  methodology: string;
+  georgia: FiveFactorTeamResult;
+  alabama: FiveFactorTeamResult;
+  combined: FiveFactorTeamResult;
+}
+
+export interface FiveFactorsUgaBamaBacktest {
+  seasons: number[];
+  teams: string[];
+  factors: {
+    efficiency: FiveFactorResult;
+    explosiveness: FiveFactorResult;
+    field_position: FiveFactorResult;
+    finishing_drives: FiveFactorResult;
+    turnovers: FiveFactorResult;
+  };
+}
+
 export interface BacktestResults {
   generated_at: string;
   seasons: number[];
   returning_production: ReturningProductionBacktest;
   standard_vs_passing_downs: StandardVsPassingDownsBacktest;
+  efficiency: EfficiencyBacktest;
   power_success: PowerSuccessBacktest;
   explosiveness: ExplosivenessBacktest;
   efficiency_vs_explosiveness_crosstab: EfficiencyVsExplosivenessCrosstab;
+  five_factors_uga_bama: FiveFactorsUgaBamaBacktest;
 }

@@ -114,6 +114,8 @@ export default function GameTrendChart({ series, color, format }: GameTrendChart
               fontSize: 12,
               color: "var(--foreground)",
             }}
+            itemStyle={{ color: "var(--foreground)" }}
+            labelStyle={{ color: "var(--foreground)" }}
             labelFormatter={(_, payload) => {
               const point = payload?.[0]?.payload as
                 | { week: number; opponent: string | null }

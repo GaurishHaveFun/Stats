@@ -1,11 +1,14 @@
 import "server-only";
 
 import type {
+  DriveRow,
   FbsTeam,
   Game,
   GameAdvancedStats,
+  GamesTeamsRow,
   ReturningProduction,
   SeasonAdvancedStats,
+  SeasonStatRow,
 } from "@/lib/types";
 
 const BASE_URL = "https://api.collegefootballdata.com";
@@ -79,4 +82,27 @@ export async function getGameAdvancedSeries(
 
 export async function getTeamGames(year: number, team: string): Promise<Game[]> {
   return cfbdFetch<Game[]>("/games", { year, team, seasonType: "regular" });
+}
+
+/** `/stats/season?year=[&team=]` — plain (non-advanced) season stats, one row per statName. */
+export async function getSeasonStats(year: number, team?: string): Promise<SeasonStatRow[]> {
+  return cfbdFetch<SeasonStatRow[]>("/stats/season", { year, team });
+}
+
+/**
+ * `/drives?year=&seasonType=regular&team=` — every drive from both offenses
+ * in every game `team` played that season (not just `team`'s own drives).
+ * Used to derive per-game field position / finishing-drives values, which
+ * CFBD only precomputes at the season level.
+ */
+export async function getDrives(year: number, team: string): Promise<DriveRow[]> {
+  return cfbdFetch<DriveRow[]>("/drives", { year, seasonType: "regular", team });
+}
+
+/**
+ * `/games/teams?year=&seasonType=regular&team=` — per-game box-score-style
+ * stats (including turnovers) for both teams in every game `team` played.
+ */
+export async function getGamesTeams(year: number, team: string): Promise<GamesTeamsRow[]> {
+  return cfbdFetch<GamesTeamsRow[]>("/games/teams", { year, seasonType: "regular", team });
 }

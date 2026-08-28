@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-08-28T04:30:31+00:00",
+  "generated_at": "2026-08-28T17:07:36+00:00",
   "seasons": [
     2021,
     2022,
@@ -94,6 +94,38 @@
       }
     ]
   },
+  "efficiency": {
+    "methodology": "For each completed FBS-vs-FBS regular season game 2021-2025, the team with the higher overall offensive success rate (CFBD's offense.successRate: the share of plays that gained enough yardage to keep the drive 'on schedule' \u2014 roughly 50% of needed yards on 1st down, 70% on 2nd, 100% on 3rd/4th) is 'ahead'; win rate is how often that team won.",
+    "games_analyzed": 3715,
+    "win_rate": 0.7607,
+    "by_season": [
+      {
+        "season": 2021,
+        "win_rate": 0.7811,
+        "games": 731
+      },
+      {
+        "season": 2022,
+        "win_rate": 0.7708,
+        "games": 733
+      },
+      {
+        "season": 2023,
+        "win_rate": 0.7533,
+        "games": 750
+      },
+      {
+        "season": 2024,
+        "win_rate": 0.7487,
+        "games": 744
+      },
+      {
+        "season": 2025,
+        "win_rate": 0.7503,
+        "games": 757
+      }
+    ]
+  },
   "power_success": {
     "methodology": "For each completed FBS-vs-FBS regular season game 2021-2025, the team with the higher offensive power success rate (CFBD's offense.powerSuccess: short-yardage runs on 3rd/4th-and-2-or-less, or 1st/2nd-and-goal from the 2, converted into a 1st down or TD) is 'ahead'; win rate is how often that team won.",
     "games_analyzed": 3215,
@@ -174,6 +206,425 @@
     "won_neither": {
       "games": 1504,
       "win_rate": 0.1283
+    }
+  },
+  "five_factors_uga_bama": {
+    "seasons": [
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "teams": [
+      "Georgia",
+      "Alabama"
+    ],
+    "factors": {
+      "efficiency": {
+        "methodology": "For each Georgia and Alabama regular-season game 2022-2025, the team (self or opponent) with the higher offensive success rate (CFBD's offense.successRate from /stats/game/advanced) is 'ahead'; win rate is how often the ahead side won, scoped to Georgia's and Alabama's own schedules rather than the full FBS sample.",
+        "georgia": {
+          "win_rate": 0.8269,
+          "games": 52,
+          "by_season": [
+            {
+              "season": 2022,
+              "win_rate": 1.0,
+              "games": 13
+            },
+            {
+              "season": 2023,
+              "win_rate": 0.8462,
+              "games": 13
+            },
+            {
+              "season": 2024,
+              "win_rate": 0.7692,
+              "games": 13
+            },
+            {
+              "season": 2025,
+              "win_rate": 0.6923,
+              "games": 13
+            }
+          ]
+        },
+        "alabama": {
+          "win_rate": 0.8,
+          "games": 50,
+          "by_season": [
+            {
+              "season": 2022,
+              "win_rate": 0.75,
+              "games": 12
+            },
+            {
+              "season": 2023,
+              "win_rate": 0.9231,
+              "games": 13
+            },
+            {
+              "season": 2024,
+              "win_rate": 0.8333,
+              "games": 12
+            },
+            {
+              "season": 2025,
+              "win_rate": 0.6923,
+              "games": 13
+            }
+          ]
+        },
+        "combined": {
+          "win_rate": 0.8137,
+          "games": 102,
+          "by_season": [
+            {
+              "season": 2022,
+              "win_rate": 0.88,
+              "games": 25
+            },
+            {
+              "season": 2023,
+              "win_rate": 0.8846,
+              "games": 26
+            },
+            {
+              "season": 2024,
+              "win_rate": 0.8,
+              "games": 25
+            },
+            {
+              "season": 2025,
+              "win_rate": 0.6923,
+              "games": 26
+            }
+          ]
+        }
+      },
+      "explosiveness": {
+        "methodology": "For each Georgia and Alabama regular-season game 2022-2025, the team (self or opponent) with the higher offensive explosiveness (CFBD's offense.explosiveness / IsoPPP) is 'ahead'; win rate is how often the ahead side won, scoped to Georgia's and Alabama's own schedules rather than the full FBS sample.",
+        "georgia": {
+          "win_rate": 0.5,
+          "games": 52,
+          "by_season": [
+            {
+              "season": 2022,
+              "win_rate": 0.2308,
+              "games": 13
+            },
+            {
+              "season": 2023,
+              "win_rate": 0.7692,
+              "games": 13
+            },
+            {
+              "season": 2024,
+              "win_rate": 0.3846,
+              "games": 13
+            },
+            {
+              "season": 2025,
+              "win_rate": 0.6154,
+              "games": 13
+            }
+          ]
+        },
+        "alabama": {
+          "win_rate": 0.6,
+          "games": 50,
+          "by_season": [
+            {
+              "season": 2022,
+              "win_rate": 0.5833,
+              "games": 12
+            },
+            {
+              "season": 2023,
+              "win_rate": 0.6154,
+              "games": 13
+            },
+            {
+              "season": 2024,
+              "win_rate": 0.5833,
+              "games": 12
+            },
+            {
+              "season": 2025,
+              "win_rate": 0.6154,
+              "games": 13
+            }
+          ]
+        },
+        "combined": {
+          "win_rate": 0.549,
+          "games": 102,
+          "by_season": [
+            {
+              "season": 2022,
+              "win_rate": 0.4,
+              "games": 25
+            },
+            {
+              "season": 2023,
+              "win_rate": 0.6923,
+              "games": 26
+            },
+            {
+              "season": 2024,
+              "win_rate": 0.48,
+              "games": 25
+            },
+            {
+              "season": 2025,
+              "win_rate": 0.6154,
+              "games": 26
+            }
+          ]
+        }
+      },
+      "field_position": {
+        "methodology": "CFBD only reports offense.fieldPosition.averageStart at the season level, not per game, so this is computed here per game from /drives as the mean startYardsToGoal across a team's own offensive drives in that game -- lower is better (starting closer to the opponent's end zone), the inverse of every other factor here. The team (self or opponent) with the lower average start is 'ahead'; win rate is how often the ahead side won. This is a per-drive approximation of CFBD's precomputed season figure, not a reproduction of it.",
+        "georgia": {
+          "win_rate": 0.6346,
+          "games": 52,
+          "by_season": [
+            {
+              "season": 2022,
+              "win_rate": 0.6154,
+              "games": 13
+            },
+            {
+              "season": 2023,
+              "win_rate": 0.5385,
+              "games": 13
+            },
+            {
+              "season": 2024,
+              "win_rate": 0.7692,
+              "games": 13
+            },
+            {
+              "season": 2025,
+              "win_rate": 0.6154,
+              "games": 13
+            }
+          ]
+        },
+        "alabama": {
+          "win_rate": 0.86,
+          "games": 50,
+          "by_season": [
+            {
+              "season": 2022,
+              "win_rate": 0.75,
+              "games": 12
+            },
+            {
+              "season": 2023,
+              "win_rate": 1.0,
+              "games": 13
+            },
+            {
+              "season": 2024,
+              "win_rate": 0.9167,
+              "games": 12
+            },
+            {
+              "season": 2025,
+              "win_rate": 0.7692,
+              "games": 13
+            }
+          ]
+        },
+        "combined": {
+          "win_rate": 0.7451,
+          "games": 102,
+          "by_season": [
+            {
+              "season": 2022,
+              "win_rate": 0.68,
+              "games": 25
+            },
+            {
+              "season": 2023,
+              "win_rate": 0.7692,
+              "games": 26
+            },
+            {
+              "season": 2024,
+              "win_rate": 0.84,
+              "games": 25
+            },
+            {
+              "season": 2025,
+              "win_rate": 0.6923,
+              "games": 26
+            }
+          ]
+        }
+      },
+      "finishing_drives": {
+        "methodology": "CFBD only reports offense.totalOpportunies/pointsPerOpportunity at the season level, not per game, so this is approximated here per game from /drives: a drive counts as a 'scoring opportunity' if it reached inside the opponent 40 (min(startYardsToGoal, endYardsToGoal) <= 40), worth 7 points for a TD drive, 3 for a made FG, else 0; points-per-opportunity is the mean over a team's own opportunity drives in that game (games with zero opportunities are skipped, not scored 0). This is an approximation of CFBD's own methodology, not an exact replica -- validate directionally. The team (self or opponent) with the higher points-per-opportunity is 'ahead'; win rate is how often the ahead side won.",
+        "georgia": {
+          "win_rate": 0.7059,
+          "games": 51,
+          "by_season": [
+            {
+              "season": 2022,
+              "win_rate": 0.7692,
+              "games": 13
+            },
+            {
+              "season": 2023,
+              "win_rate": 0.5833,
+              "games": 12
+            },
+            {
+              "season": 2024,
+              "win_rate": 0.7692,
+              "games": 13
+            },
+            {
+              "season": 2025,
+              "win_rate": 0.6923,
+              "games": 13
+            }
+          ]
+        },
+        "alabama": {
+          "win_rate": 0.7755,
+          "games": 49,
+          "by_season": [
+            {
+              "season": 2022,
+              "win_rate": 0.9167,
+              "games": 12
+            },
+            {
+              "season": 2023,
+              "win_rate": 0.6667,
+              "games": 12
+            },
+            {
+              "season": 2024,
+              "win_rate": 0.75,
+              "games": 12
+            },
+            {
+              "season": 2025,
+              "win_rate": 0.7692,
+              "games": 13
+            }
+          ]
+        },
+        "combined": {
+          "win_rate": 0.74,
+          "games": 100,
+          "by_season": [
+            {
+              "season": 2022,
+              "win_rate": 0.84,
+              "games": 25
+            },
+            {
+              "season": 2023,
+              "win_rate": 0.625,
+              "games": 24
+            },
+            {
+              "season": 2024,
+              "win_rate": 0.76,
+              "games": 25
+            },
+            {
+              "season": 2025,
+              "win_rate": 0.7308,
+              "games": 26
+            }
+          ]
+        }
+      },
+      "turnovers": {
+        "methodology": "For each Georgia and Alabama regular-season game 2022-2025, turnover margin (own opponent's turnovers stat minus own turnovers stat, from /games/teams' per-game 'turnovers' category) determines who's 'ahead': positive margin means the team forced more takeaways than it gave away. Win rate is how often the ahead side won.",
+        "georgia": {
+          "win_rate": 0.6316,
+          "games": 38,
+          "by_season": [
+            {
+              "season": 2022,
+              "win_rate": 0.5556,
+              "games": 9
+            },
+            {
+              "season": 2023,
+              "win_rate": 0.5,
+              "games": 12
+            },
+            {
+              "season": 2024,
+              "win_rate": 0.8182,
+              "games": 11
+            },
+            {
+              "season": 2025,
+              "win_rate": 0.6667,
+              "games": 6
+            }
+          ]
+        },
+        "alabama": {
+          "win_rate": 0.7073,
+          "games": 41,
+          "by_season": [
+            {
+              "season": 2022,
+              "win_rate": 0.375,
+              "games": 8
+            },
+            {
+              "season": 2023,
+              "win_rate": 0.8,
+              "games": 10
+            },
+            {
+              "season": 2024,
+              "win_rate": 0.75,
+              "games": 12
+            },
+            {
+              "season": 2025,
+              "win_rate": 0.8182,
+              "games": 11
+            }
+          ]
+        },
+        "combined": {
+          "win_rate": 0.6709,
+          "games": 79,
+          "by_season": [
+            {
+              "season": 2022,
+              "win_rate": 0.4706,
+              "games": 17
+            },
+            {
+              "season": 2023,
+              "win_rate": 0.6364,
+              "games": 22
+            },
+            {
+              "season": 2024,
+              "win_rate": 0.7826,
+              "games": 23
+            },
+            {
+              "season": 2025,
+              "win_rate": 0.7647,
+              "games": 17
+            }
+          ]
+        }
+      }
     }
   }
 }

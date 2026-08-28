@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
 
 import EvidencePanel, { type EvidencePanelProps } from "@/components/EvidencePanel";
 import GameTrendChart from "@/components/GameTrendChart";
@@ -12,6 +12,8 @@ export type StatTileAccent = "gold" | "cyan";
 
 export interface StatTileProps {
   title: string;
+  /** Team name, used to caption the per-game chart (e.g. "Georgia's value in each game"). */
+  team: string;
   /** One-line plain-English explanation, shown when expanded. */
   explanation: string;
   /** Big formatted current value, or null when unavailable. */
@@ -37,6 +39,21 @@ const ACCENT_VAR: Record<StatTileAccent, string> = {
   cyan: "var(--accent-cyan)",
 };
 
+function ordinal(n: number) {
+  const rem100 = n % 100;
+  if (rem100 >= 11 && rem100 <= 13) return `${n}th`;
+  switch (n % 10) {
+    case 1:
+      return `${n}st`;
+    case 2:
+      return `${n}nd`;
+    case 3:
+      return `${n}rd`;
+    default:
+      return `${n}th`;
+  }
+}
+
 function formatSeriesValue(value: number, format: "percent" | "count" | "number") {
   if (format === "percent") return `${(value * 100).toFixed(1)}%`;
   if (format === "number") return value.toFixed(2);
@@ -54,7 +71,13 @@ function Skeleton() {
   );
 }
 
-function ExpandIcon({ accent, onClick }: { accent: StatTileAccent; onClick: () => void }) {
+function ExpandIcon({
+  accent,
+  onClick,
+}: {
+  accent: StatTileAccent;
+  onClick: (event: MouseEvent) => void;
+}) {
   const color = ACCENT_VAR[accent];
   return (
     <button
@@ -84,6 +107,7 @@ function ExpandIcon({ accent, onClick }: { accent: StatTileAccent; onClick: () =
 
 export default function StatTile({
   title,
+  team,
   explanation,
   value,
   valueCaption,
@@ -110,51 +134,71 @@ export default function StatTile({
         <Skeleton />
       ) : (
         <>
-          <div className="flex items-start justify-between gap-3">
-            <h2 className="text-sm font-semibold text-[var(--foreground)]">{title}</h2>
-            <ExpandIcon accent={accent} onClick={() => setOpen(true)} />
-          </div>
-
-          <div className="mt-3 flex items-baseline gap-3">
-            <span className="text-4xl font-semibold tabular-nums text-[var(--foreground)]">
-              {value ?? "—"}
-            </span>
-            {rank ? (
-              <span
-                className="rounded-full px-2 py-0.5 text-xs font-semibold tabular-nums whitespace-nowrap"
-                style={
-                  aboveAverage
-                    ? {
-                        background: `color-mix(in oklab, ${accentColor} 22%, var(--surface-2))`,
-                        color: accentColor,
-                      }
-                    : {
-                        background: "var(--surface-2)",
-                        color: "var(--text-muted)",
-                      }
-                }
-              >
-                #{rank.rank} of {rank.total} · {percentile}th pct
-              </span>
-            ) : null}
-          </div>
-          {valueCaption ? (
-            <div className="mt-1 text-xs text-[var(--text-muted)]">{valueCaption}</div>
-          ) : null}
-
-          <div className="mt-3">
-            {hasSeries ? (
-              <Sparkline
-                data={series.map((point) => point.value)}
-                inverted={inverted}
-                color={accentColor}
-                ariaLabel={`${title} by game`}
+          <div
+            className="cursor-pointer"
+            onClick={() => setOpen(true)}
+            role="button"
+            tabIndex={0}
+            aria-haspopup="dialog"
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                setOpen(true);
+              }
+            }}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <h2 className="text-sm font-semibold text-[var(--foreground)]">{title}</h2>
+              <ExpandIcon
+                accent={accent}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  setOpen(true);
+                }}
               />
-            ) : (
-              <div className="flex h-11 items-center text-xs text-[var(--text-muted)]">
-                {emptyMessage ?? "No per-game trend for this stat"}
-              </div>
-            )}
+            </div>
+
+            <div className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1.5">
+              <span className="text-4xl font-semibold tabular-nums text-[var(--foreground)]">
+                {value ?? "—"}
+              </span>
+              {rank ? (
+                <span
+                  className="rounded-full px-2 py-0.5 text-xs font-semibold tabular-nums whitespace-nowrap"
+                  style={
+                    aboveAverage
+                      ? {
+                          background: `color-mix(in oklab, ${accentColor} 22%, var(--surface-2))`,
+                          color: accentColor,
+                        }
+                      : {
+                          background: "var(--surface-2)",
+                          color: "var(--text-muted)",
+                        }
+                  }
+                >
+                  #{rank.rank} of {rank.total} · {ordinal(percentile ?? 0)} pct
+                </span>
+              ) : null}
+            </div>
+            {valueCaption ? (
+              <div className="mt-1 text-xs text-[var(--text-muted)]">{valueCaption}</div>
+            ) : null}
+
+            <div className="mt-3">
+              {hasSeries ? (
+                <Sparkline
+                  data={series.map((point) => point.value)}
+                  inverted={inverted}
+                  color={accentColor}
+                  ariaLabel={`${title} by game`}
+                />
+              ) : (
+                <div className="flex h-11 items-center text-xs text-[var(--text-muted)]">
+                  {emptyMessage ?? "No per-game trend for this stat"}
+                </div>
+              )}
+            </div>
           </div>
 
           <Modal
@@ -181,8 +225,12 @@ export default function StatTile({
                 hasSeries ? (
                   <div>
                     <div className="text-xs font-medium text-[var(--text-secondary)]">
-                      This team, by game ({series.length})
+                      {team}, by game ({series.length})
                     </div>
+                    <p className="mt-0.5 text-[11px] text-[var(--text-muted)]">
+                      Each point is {team}&apos;s own {title.toLowerCase()} in that one game —
+                      not the season average shown above, and not an opponent comparison.
+                    </p>
                     <div className="mt-2">
                       <GameTrendChart series={series} color={accentColor} format={seriesFormat} />
                     </div>

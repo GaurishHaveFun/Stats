@@ -114,6 +114,54 @@ def standard_vs_passing_downs(bundle):
     }
 
 
+# ------------------------------------------------- 1a2. efficiency (overall success rate)
+
+def efficiency(bundle):
+    """Overall offensive success rate (CFBD's offense.successRate, not split by
+    down type), same join as power_success/explosiveness: /stats/game/advanced
+    by gameId.
+
+    Note: defense.successRate is NOT reported as a second cut, for the same
+    reason as power_success/explosiveness — a team's offense.successRate in a
+    game is numerically identical to its opponent's defense.successRate in
+    that same game (same plays, two labels), so it isn't independent evidence.
+    """
+    games = fbs_game_index(bundle)
+    offense_rows = []
+
+    for season in bundle["seasons"]:
+        adv = _advanced_by_game(bundle, season)
+
+        for gid, g in games[season].items():
+            teams = adv.get(gid)
+            if not teams:
+                continue
+            home_row, away_row = teams.get(g["home"]), teams.get(g["away"])
+            if not home_row or not away_row:
+                continue
+
+            h = (home_row.get("offense") or {}).get("successRate")
+            a = (away_row.get("offense") or {}).get("successRate")
+            if h is None or a is None or h == a:
+                continue
+            ahead = g["home"] if h > a else g["away"]
+            offense_rows.append((season, ahead == g["winner"]))
+
+    win_rate, total, by_season = _win_rate_by_season(offense_rows)
+    return {
+        "methodology": (
+            "For each completed FBS-vs-FBS regular season game 2021-2025, the team with the "
+            "higher overall offensive success rate (CFBD's offense.successRate: the share of "
+            "plays that gained enough yardage to keep the drive 'on schedule' — roughly 50% of "
+            "needed yards on 1st down, 70% on 2nd, 100% on 3rd/4th) is 'ahead'; win rate is how "
+            "often that team won."
+        ),
+        "games_analyzed": total,
+        "win_rate": win_rate,
+        "by_season": by_season,
+    }
+
+
 # ------------------------------------------------- 1b. power success
 
 def power_success(bundle):
@@ -348,4 +396,228 @@ def returning_production(bundle):
         "quartiles": quartiles,
         "by_season": by_season,
         "teams_analyzed": int(len(df)),
+    }
+
+
+# ------------------------------------------------- 3. five factors (Georgia/Alabama)
+
+def _uga_bama_team_game_log(bundle, team):
+    """Completed regular-season games for `team` (all opponents) across
+    bundle['seasons'], with season/gameId/opponent/won."""
+    out = []
+    for season in bundle["seasons"]:
+        for g in bundle["games"][season]:
+            if not g.get("completed"):
+                continue
+            home, away = g.get("homeTeam"), g.get("awayTeam")
+            if team not in (home, away):
+                continue
+            hp, ap = g.get("homePoints"), g.get("awayPoints")
+            if hp is None or ap is None or hp == ap:
+                continue
+            opponent = away if team == home else home
+            team_pts = hp if team == home else ap
+            opp_pts = ap if team == home else hp
+            out.append({
+                "season": season,
+                "gid": g["id"],
+                "opponent": opponent,
+                "won": team_pts > opp_pts,
+            })
+    return out
+
+
+def _uga_bama_drives_index(bundle):
+    """season -> gameId -> offense_team -> list of that offense's drives in
+    that game. Both Georgia's and Alabama's own /drives pulls are merged and
+    deduped by drive id, since the one UGA-Bama head-to-head game each season
+    appears (identically) in both team's pulls."""
+    raw = defaultdict(lambda: defaultdict(lambda: defaultdict(dict)))
+    for season in bundle["seasons"]:
+        for team in bundle["teams"]:
+            for d in bundle["drives"][season].get(team, []):
+                gid, off = d.get("gameId"), d.get("offense")
+                if gid is None or not off:
+                    continue
+                did = d.get("id", id(d))
+                raw[season][gid][off][did] = d
+    return {
+        season: {gid: {off: list(drs.values()) for off, drs in offs.items()}
+                  for gid, offs in games.items()}
+        for season, games in raw.items()
+    }
+
+
+def _uga_bama_turnovers_index(bundle):
+    """(season, gameId) -> {team: turnovers count} from /games/teams."""
+    idx = defaultdict(dict)
+    for season in bundle["seasons"]:
+        for team in bundle["teams"]:
+            for g in bundle["games_teams"][season].get(team, []):
+                gid = g.get("id")
+                if gid is None:
+                    continue
+                for t in g.get("teams", []):
+                    tname = t.get("team")
+                    if not tname:
+                        continue
+                    for stat in t.get("stats", []):
+                        if stat.get("category") == "turnovers":
+                            try:
+                                idx[(season, gid)][tname] = float(stat.get("stat"))
+                            except (TypeError, ValueError):
+                                pass
+    return idx
+
+
+def _field_position_and_finishing(team_drives):
+    """From one team's offensive drives in one game, compute:
+    - avg_start: mean startYardsToGoal (lower = better field position, matches
+      CFBD's season-level offense.fieldPosition.averageStart convention).
+    - points_per_opportunity: mean points scored on drives that reached
+      inside the opponent 40 (approximated as min(start, end) <= 40, since
+      CFBD's exact "scoring opportunity" methodology isn't reproducible from
+      per-drive fields alone), 7 for a TD drive, 3 for a made FG, else 0.
+      None if the team had zero such drives in the game (undefined, not 0).
+    """
+    if not team_drives:
+        return None, None
+    starts = [d.get("startYardsToGoal") for d in team_drives if d.get("startYardsToGoal") is not None]
+    avg_start = sum(starts) / len(starts) if starts else None
+
+    opp_points = []
+    for d in team_drives:
+        s, e = d.get("startYardsToGoal"), d.get("endYardsToGoal")
+        if s is None or e is None:
+            continue
+        if min(s, e) <= 40:
+            result = d.get("driveResult")
+            pts = 7 if result == "TD" else (3 if result == "FG" else 0)
+            opp_points.append(pts)
+    ppo = sum(opp_points) / len(opp_points) if opp_points else None
+    return avg_start, ppo
+
+
+def five_factors_uga_bama(bundle):
+    """Bill Connelly's Five Factors (Efficiency, Explosiveness, Field
+    Position, Finishing Drives, Turnovers), backtested as win-rate-when-ahead,
+    scoped to Georgia's and Alabama's own game logs (2022-2025 regular
+    seasons, all opponents, not the full FBS sample used elsewhere in this
+    file). Efficiency/Explosiveness come straight off CFBD's
+    /stats/game/advanced (offense.successRate / offense.explosiveness, the
+    same fields used by the FBS-wide backtests above). Field Position and
+    Finishing Drives aren't available at the game level in CFBD, so they're
+    computed per-game from /drives -- see _field_position_and_finishing for
+    the approximation used. Turnovers come from /games/teams per-game team
+    stat blocks (turnover margin = opponent turnovers - own turnovers).
+
+    For each factor, each team's own per-game observations feed a
+    "georgia"/"alabama" win-rate-when-ahead, and a "combined" bucket pools
+    both teams' observations (their head-to-head game contributes one
+    observation to each team's list, matching how
+    efficiency_vs_explosiveness_crosstab counts each team's own game
+    observations separately -- not deduplicated).
+    """
+    teams = bundle["teams"]
+    adv_by_season = {season: _advanced_by_game(bundle, season) for season in bundle["seasons"]}
+    drv_idx = _uga_bama_drives_index(bundle)
+    tov_idx = _uga_bama_turnovers_index(bundle)
+    game_logs = {team: _uga_bama_team_game_log(bundle, team) for team in teams}
+
+    factor_rows = {
+        factor: {team: [] for team in teams}
+        for factor in ("efficiency", "explosiveness", "field_position",
+                       "finishing_drives", "turnovers")
+    }
+
+    for team in teams:
+        for g in game_logs[team]:
+            season, gid, opp, won = g["season"], g["gid"], g["opponent"], g["won"]
+
+            adv = adv_by_season.get(season, {}).get(gid, {})
+            team_row, opp_row = adv.get(team), adv.get(opp)
+            if team_row and opp_row:
+                team_off, opp_off = team_row.get("offense") or {}, opp_row.get("offense") or {}
+
+                t_eff, o_eff = team_off.get("successRate"), opp_off.get("successRate")
+                if t_eff is not None and o_eff is not None and t_eff != o_eff:
+                    factor_rows["efficiency"][team].append((season, (t_eff > o_eff) == won))
+
+                t_exp, o_exp = team_off.get("explosiveness"), opp_off.get("explosiveness")
+                if t_exp is not None and o_exp is not None and t_exp != o_exp:
+                    factor_rows["explosiveness"][team].append((season, (t_exp > o_exp) == won))
+
+            game_drives = drv_idx.get(season, {}).get(gid, {})
+            t_start, t_ppo = _field_position_and_finishing(game_drives.get(team, []))
+            o_start, o_ppo = _field_position_and_finishing(game_drives.get(opp, []))
+            if t_start is not None and o_start is not None and t_start != o_start:
+                factor_rows["field_position"][team].append((season, (t_start < o_start) == won))
+            if t_ppo is not None and o_ppo is not None and t_ppo != o_ppo:
+                factor_rows["finishing_drives"][team].append((season, (t_ppo > o_ppo) == won))
+
+            tov = tov_idx.get((season, gid), {})
+            t_tov, o_tov = tov.get(team), tov.get(opp)
+            if t_tov is not None and o_tov is not None:
+                margin = o_tov - t_tov  # positive = team forced more takeaways than it gave up
+                if margin != 0:
+                    factor_rows["turnovers"][team].append((season, (margin > 0) == won))
+
+    methodologies = {
+        "efficiency": (
+            "For each Georgia and Alabama regular-season game 2022-2025, the team (self or "
+            "opponent) with the higher offensive success rate (CFBD's offense.successRate from "
+            "/stats/game/advanced) is 'ahead'; win rate is how often the ahead side won, scoped "
+            "to Georgia's and Alabama's own schedules rather than the full FBS sample."
+        ),
+        "explosiveness": (
+            "For each Georgia and Alabama regular-season game 2022-2025, the team (self or "
+            "opponent) with the higher offensive explosiveness (CFBD's offense.explosiveness / "
+            "IsoPPP) is 'ahead'; win rate is how often the ahead side won, scoped to Georgia's "
+            "and Alabama's own schedules rather than the full FBS sample."
+        ),
+        "field_position": (
+            "CFBD only reports offense.fieldPosition.averageStart at the season level, not per "
+            "game, so this is computed here per game from /drives as the mean startYardsToGoal "
+            "across a team's own offensive drives in that game -- lower is better (starting "
+            "closer to the opponent's end zone), the inverse of every other factor here. The "
+            "team (self or opponent) with the lower average start is 'ahead'; win rate is how "
+            "often the ahead side won. This is a per-drive approximation of CFBD's precomputed "
+            "season figure, not a reproduction of it."
+        ),
+        "finishing_drives": (
+            "CFBD only reports offense.totalOpportunies/pointsPerOpportunity at the season "
+            "level, not per game, so this is approximated here per game from /drives: a drive "
+            "counts as a 'scoring opportunity' if it reached inside the opponent 40 "
+            "(min(startYardsToGoal, endYardsToGoal) <= 40), worth 7 points for a TD drive, 3 for "
+            "a made FG, else 0; points-per-opportunity is the mean over a team's own opportunity "
+            "drives in that game (games with zero opportunities are skipped, not scored 0). This "
+            "is an approximation of CFBD's own methodology, not an exact replica -- validate "
+            "directionally. The team (self or opponent) with the higher points-per-opportunity "
+            "is 'ahead'; win rate is how often the ahead side won."
+        ),
+        "turnovers": (
+            "For each Georgia and Alabama regular-season game 2022-2025, turnover margin (own "
+            "opponent's turnovers stat minus own turnovers stat, from /games/teams' per-game "
+            "'turnovers' category) determines who's 'ahead': positive margin means the team "
+            "forced more takeaways than it gave away. Win rate is how often the ahead side won."
+        ),
+    }
+
+    factors_out = {}
+    for factor, methodology in methodologies.items():
+        result = {"methodology": methodology}
+        combined_rows = []
+        for team in teams:
+            rows = factor_rows[factor][team]
+            combined_rows.extend(rows)
+            win_rate, n, by_season = _win_rate_by_season(rows)
+            result[team.lower()] = {"win_rate": win_rate, "games": n, "by_season": by_season}
+        win_rate, n, by_season = _win_rate_by_season(combined_rows)
+        result["combined"] = {"win_rate": win_rate, "games": n, "by_season": by_season}
+        factors_out[factor] = result
+
+    return {
+        "seasons": bundle["seasons"],
+        "teams": teams,
+        "factors": factors_out,
     }

@@ -115,6 +115,8 @@ function MiniBarChart({
               fontSize: 12,
               color: "var(--foreground)",
             }}
+            itemStyle={{ color: "var(--foreground)" }}
+            labelStyle={{ color: "var(--foreground)" }}
             formatter={(value) => [
               formatValue(Number(value), format),
               format === "percent" ? "Win rate" : "Mean wins",
@@ -221,11 +223,11 @@ export default function EvidencePanel({
             {secondary.caption}
           </div>
           <div className="mt-2 flex flex-col gap-4 sm:flex-row">
-            <div className={secondary.quadrant ? "sm:w-[55%]" : "w-full"}>
+            <div className={secondary.quadrant ? "min-w-0 sm:w-[55%]" : "w-full"}>
               <MiniBarChart bars={secondary.bars} format={secondary.format} />
             </div>
             {secondary.quadrant ? (
-              <div className="sm:w-[45%]">
+              <div className="min-w-0 sm:w-[45%]">
                 <CrosstabQuadrant {...secondary.quadrant} />
               </div>
             ) : null}
