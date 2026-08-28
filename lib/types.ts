@@ -1,0 +1,253 @@
+/** Shared TypeScript shapes for CFBD API responses, the derived dashboard
+ *  payload, and the offline backtest results file. */
+
+/* ------------------------------------------------------------------ */
+/* CFBD API shapes                                                     */
+/* ------------------------------------------------------------------ */
+
+export interface FbsTeam {
+  id?: number;
+  school: string;
+  mascot?: string | null;
+  abbreviation?: string | null;
+  alternateNames?: string[] | null;
+  conference?: string | null;
+  division?: string | null;
+  classification?: string | null;
+  color?: string | null;
+  alternateColor?: string | null;
+}
+
+/** `/player/returning?year=&team=` */
+export interface ReturningProduction {
+  season: number;
+  team: string;
+  conference: string | null;
+  totalPPA: number | null;
+  totalPassingPPA: number | null;
+  totalReceivingPPA: number | null;
+  totalRushingPPA: number | null;
+  percentPPA: number | null;
+  percentPassingPPA: number | null;
+  percentReceivingPPA: number | null;
+  percentRushingPPA: number | null;
+  usage: number | null;
+  passingUsage: number | null;
+  receivingUsage: number | null;
+  rushingUsage: number | null;
+}
+
+/** Nested downs object on the season endpoint (includes `rate`). */
+export interface SeasonDowns {
+  explosiveness: number | null;
+  successRate: number | null;
+  ppa: number | null;
+  rate: number | null;
+}
+
+export interface SeasonAdvancedSide {
+  powerSuccess: number | null;
+  explosiveness: number | null;
+  standardDowns: SeasonDowns;
+  passingDowns: SeasonDowns;
+  [key: string]: unknown;
+}
+
+/** `/stats/season/advanced?year=[&team=]` */
+export interface SeasonAdvancedStats {
+  season: number;
+  team: string;
+  conference: string | null;
+  offense: SeasonAdvancedSide;
+  defense: SeasonAdvancedSide;
+}
+
+/** Nested downs object on the game endpoint (no `rate`). */
+export interface GameDowns {
+  explosiveness: number | null;
+  successRate: number | null;
+  ppa: number | null;
+}
+
+export interface GameAdvancedSide {
+  powerSuccess: number | null;
+  explosiveness: number | null;
+  standardDowns: GameDowns;
+  passingDowns: GameDowns;
+  [key: string]: unknown;
+}
+
+/** `/stats/game/advanced?year=&team=&seasonType=regular` */
+export interface GameAdvancedStats {
+  gameId: number;
+  season: number;
+  week: number;
+  team: string;
+  opponent: string;
+  offense: GameAdvancedSide;
+  defense: GameAdvancedSide;
+}
+
+/** `/games?year=&team=&seasonType=regular` */
+export interface Game {
+  id: number;
+  season?: number;
+  week: number;
+  seasonType?: string;
+  completed: boolean;
+  homeTeam: string;
+  homePoints: number | null;
+  awayTeam: string;
+  awayPoints: number | null;
+  [key: string]: unknown;
+}
+
+/** `/plays?year=&week=&team=&seasonType=regular` */
+export interface Play {
+  id: number | string;
+  driveId?: number | string;
+  gameId: number;
+  offense: string;
+  defense: string;
+  home: string;
+  away: string;
+  period: number | null;
+  clock?: unknown;
+  yardline?: number | null;
+  yardsToGoal: number | null;
+  down: number | null;
+  distance: number | null;
+  yardsGained: number | null;
+  scoring?: boolean;
+  playType: string | null;
+  playText: string | null;
+  ppa?: number | null;
+}
+
+/* ------------------------------------------------------------------ */
+/* Derived dashboard payload (`/api/team-stats`)                       */
+/* ------------------------------------------------------------------ */
+
+export interface SeriesPoint {
+  week: number;
+  opponent: string | null;
+  value: number;
+}
+
+export interface RankInfo {
+  rank: number;
+  total: number;
+  /** 0-100, higher = better. */
+  percentile: number;
+}
+
+export interface ReturningProductionStat {
+  available: boolean;
+  percentPPA: number | null;
+  percentPassingPPA: number | null;
+  percentRushingPPA: number | null;
+  percentReceivingPPA: number | null;
+  usage: number | null;
+  rank: RankInfo | null;
+}
+
+export interface PassingDownsStat {
+  available: boolean;
+  /** Season offense.passingDowns.successRate */
+  successRate: number | null;
+  standardDownsSuccessRate: number | null;
+  rank: RankInfo | null;
+  series: SeriesPoint[];
+}
+
+export interface PowerSuccessStat {
+  available: boolean;
+  /** Season offense.powerSuccess */
+  successRate: number | null;
+  rank: RankInfo | null;
+  series: SeriesPoint[];
+}
+
+export interface ExplosivenessStat {
+  available: boolean;
+  /** Season offense.explosiveness (IsoPPP) */
+  explosiveness: number | null;
+  rank: RankInfo | null;
+  series: SeriesPoint[];
+}
+
+export interface TeamStatsPayload {
+  team: string;
+  year: number;
+  gamesPlayed: number;
+  returningProduction: ReturningProductionStat;
+  passingDowns: PassingDownsStat;
+  powerSuccess: PowerSuccessStat;
+  explosiveness: ExplosivenessStat;
+}
+
+/* ------------------------------------------------------------------ */
+/* public/backtest_results.json                                        */
+/* ------------------------------------------------------------------ */
+
+export interface QuartileRow {
+  label: string;
+  mean_wins: number;
+  teams: number;
+}
+
+export interface SeasonWinRateRow {
+  season: number;
+  win_rate: number;
+  games: number;
+}
+
+export interface ReturningProductionBacktest {
+  methodology: string;
+  correlation: number;
+  quartiles: QuartileRow[];
+}
+
+export interface StandardVsPassingDownsBacktest {
+  methodology: string;
+  games_analyzed: number;
+  win_rate: number;
+  standard_downs_win_rate: number;
+  by_season: SeasonWinRateRow[];
+}
+
+export interface PowerSuccessBacktest {
+  methodology: string;
+  games_analyzed: number;
+  win_rate: number;
+  by_season: SeasonWinRateRow[];
+}
+
+export interface ExplosivenessBacktest {
+  methodology: string;
+  games_analyzed: number;
+  win_rate: number;
+  by_season: SeasonWinRateRow[];
+}
+
+export interface CrosstabBucket {
+  games: number;
+  win_rate: number;
+}
+
+export interface EfficiencyVsExplosivenessCrosstab {
+  won_both: CrosstabBucket;
+  efficiency_only: CrosstabBucket;
+  explosiveness_only: CrosstabBucket;
+  won_neither: CrosstabBucket;
+}
+
+export interface BacktestResults {
+  generated_at: string;
+  seasons: number[];
+  returning_production: ReturningProductionBacktest;
+  standard_vs_passing_downs: StandardVsPassingDownsBacktest;
+  power_success: PowerSuccessBacktest;
+  explosiveness: ExplosivenessBacktest;
+  efficiency_vs_explosiveness_crosstab: EfficiencyVsExplosivenessCrosstab;
+}

@@ -1,0 +1,179 @@
+{
+  "generated_at": "2026-08-28T04:30:31+00:00",
+  "seasons": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "returning_production": {
+    "methodology": "Pearson correlation between each FBS team's returning production (percentPPA) and its regular-season win total, computed per season and pooled across 2021-2025, with teams also bucketed into percentPPA quartiles by mean wins.",
+    "correlation": 0.1282,
+    "quartiles": [
+      {
+        "label": "Q1 (lowest)",
+        "mean_wins": 5.8,
+        "teams": 164
+      },
+      {
+        "label": "Q2",
+        "mean_wins": 6.68,
+        "teams": 164
+      },
+      {
+        "label": "Q3",
+        "mean_wins": 6.63,
+        "teams": 164
+      },
+      {
+        "label": "Q4 (highest)",
+        "mean_wins": 6.84,
+        "teams": 164
+      }
+    ],
+    "by_season": [
+      {
+        "season": 2021,
+        "correlation": 0.0712,
+        "teams": 128
+      },
+      {
+        "season": 2022,
+        "correlation": 0.1899,
+        "teams": 130
+      },
+      {
+        "season": 2023,
+        "correlation": 0.3235,
+        "teams": 131
+      },
+      {
+        "season": 2024,
+        "correlation": 0.1333,
+        "teams": 133
+      },
+      {
+        "season": 2025,
+        "correlation": 0.0695,
+        "teams": 134
+      }
+    ],
+    "teams_analyzed": 656
+  },
+  "standard_vs_passing_downs": {
+    "methodology": "For each completed FBS-vs-FBS regular season game 2021-2025, the team with the higher offensive passing-downs success rate is 'ahead'; win rate is how often that team won, with the same calculation on standard-downs success rate as a baseline.",
+    "games_analyzed": 3679,
+    "win_rate": 0.692,
+    "standard_downs_win_rate": 0.6936,
+    "by_season": [
+      {
+        "season": 2021,
+        "win_rate": 0.6948,
+        "games": 724
+      },
+      {
+        "season": 2022,
+        "win_rate": 0.6948,
+        "games": 724
+      },
+      {
+        "season": 2023,
+        "win_rate": 0.7068,
+        "games": 740
+      },
+      {
+        "season": 2024,
+        "win_rate": 0.6793,
+        "games": 736
+      },
+      {
+        "season": 2025,
+        "win_rate": 0.6848,
+        "games": 755
+      }
+    ]
+  },
+  "power_success": {
+    "methodology": "For each completed FBS-vs-FBS regular season game 2021-2025, the team with the higher offensive power success rate (CFBD's offense.powerSuccess: short-yardage runs on 3rd/4th-and-2-or-less, or 1st/2nd-and-goal from the 2, converted into a 1st down or TD) is 'ahead'; win rate is how often that team won.",
+    "games_analyzed": 3215,
+    "win_rate": 0.5677,
+    "by_season": [
+      {
+        "season": 2021,
+        "win_rate": 0.5443,
+        "games": 643
+      },
+      {
+        "season": 2022,
+        "win_rate": 0.5548,
+        "games": 629
+      },
+      {
+        "season": 2023,
+        "win_rate": 0.5559,
+        "games": 626
+      },
+      {
+        "season": 2024,
+        "win_rate": 0.6028,
+        "games": 642
+      },
+      {
+        "season": 2025,
+        "win_rate": 0.5793,
+        "games": 675
+      }
+    ]
+  },
+  "explosiveness": {
+    "methodology": "For each completed FBS-vs-FBS regular season game 2021-2025, the team with the higher offensive explosiveness (CFBD's offense.explosiveness / IsoPPP: average PPA on plays that were already 'successful', i.e. how big a play tends to be given that it worked) is 'ahead'; win rate is how often that team won.",
+    "games_analyzed": 3726,
+    "win_rate": 0.5403,
+    "by_season": [
+      {
+        "season": 2021,
+        "win_rate": 0.5464,
+        "games": 732
+      },
+      {
+        "season": 2022,
+        "win_rate": 0.5041,
+        "games": 734
+      },
+      {
+        "season": 2023,
+        "win_rate": 0.5667,
+        "games": 750
+      },
+      {
+        "season": 2024,
+        "win_rate": 0.5414,
+        "games": 748
+      },
+      {
+        "season": 2025,
+        "win_rate": 0.542,
+        "games": 762
+      }
+    ]
+  },
+  "efficiency_vs_explosiveness_crosstab": {
+    "won_both": {
+      "games": 1504,
+      "win_rate": 0.8717
+    },
+    "efficiency_only": {
+      "games": 2211,
+      "win_rate": 0.6852
+    },
+    "explosiveness_only": {
+      "games": 2211,
+      "win_rate": 0.3148
+    },
+    "won_neither": {
+      "games": 1504,
+      "win_rate": 0.1283
+    }
+  }
+}
