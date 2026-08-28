@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import CompareToggle from "@/components/CompareToggle";
 import type { EvidencePanelProps } from "@/components/EvidencePanel";
@@ -11,10 +11,21 @@ import type { BacktestResults, TeamStatsPayload } from "@/lib/types";
 
 const COMPARE_TEAMS = ["Georgia", "Alabama"] as const;
 
+interface DashboardResult {
+  key: string;
+  data: TeamStatsPayload | null;
+  error: string | null;
+}
+
 interface DashboardProps {
   team: string;
   year: number;
   backtest: BacktestResults | null;
+  /** Server-fetched payload for the initial team/year, so first paint
+   * doesn't wait on a client-side fetch. Only consumed on mount, when its
+   * key matches the initial team/year — later team/year changes always go
+   * through the normal client fetch below. */
+  initialData?: DashboardResult;
 }
 
 function pct(value: number | null | undefined, digits = 1) {
@@ -43,17 +54,23 @@ function yardLine(yardsToGoal: number | null | undefined) {
     : `opp ${(100 - fromOwnGoal).toFixed(0)}`;
 }
 
-export default function Dashboard({ team, year, backtest }: DashboardProps) {
+export default function Dashboard({ team, year, backtest, initialData }: DashboardProps) {
   const requestKey = `${team}|${year}`;
-  const [result, setResult] = useState<{
-    key: string;
-    data: TeamStatsPayload | null;
-    error: string | null;
-  } | null>(null);
+  const [result, setResult] = useState<DashboardResult | null>(initialData ?? null);
+  const initialDataConsumed = useRef(false);
 
   useEffect(() => {
-    const controller = new AbortController();
     const key = `${team}|${year}`;
+
+    // The first effect run reuses the server-fetched initialData instead of
+    // re-issuing the same request from the browser, as long as it's for the
+    // team/year this render actually needs.
+    if (!initialDataConsumed.current) {
+      initialDataConsumed.current = true;
+      if (initialData?.key === key) return;
+    }
+
+    const controller = new AbortController();
 
     fetch(`/api/team-stats?team=${encodeURIComponent(team)}&year=${year}`, {
       signal: controller.signal,

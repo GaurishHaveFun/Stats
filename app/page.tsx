@@ -1,5 +1,6 @@
 import Dashboard from "@/components/Dashboard";
 import { readBacktestResults } from "@/lib/backtest";
+import { getTeamStatsPayload } from "@/lib/team-stats";
 
 export const dynamic = "force-dynamic";
 
@@ -21,6 +22,19 @@ export default async function Page({ searchParams }: PageProps<"/">) {
 
   const backtest = readBacktestResults();
 
+  // Fetched here (server-side) instead of in a client useEffect so the first
+  // paint doesn't wait on an extra browser round trip (JS download + hydrate
+  // + fetch) after the page already loaded. Failures fall back to the
+  // client-side fetch in Dashboard, same as before this was added.
+  const initialKey = `${TEAM}|${year}`;
+  const initialData = await getTeamStatsPayload(TEAM, year)
+    .then((data) => ({ key: initialKey, data, error: null }))
+    .catch((err: unknown) => ({
+      key: initialKey,
+      data: null,
+      error: err instanceof Error ? err.message : "Failed to load stats",
+    }));
+
   return (
     <main className="mx-auto w-full max-w-6xl px-6 py-10">
       <header className="mb-8">
@@ -33,7 +47,7 @@ export default async function Page({ searchParams }: PageProps<"/">) {
         </p>
       </header>
 
-      <Dashboard team={TEAM} year={year} backtest={backtest} />
+      <Dashboard team={TEAM} year={year} backtest={backtest} initialData={initialData} />
     </main>
   );
 }
