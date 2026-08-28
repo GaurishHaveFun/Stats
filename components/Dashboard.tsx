@@ -9,11 +9,18 @@ import StatTile from "@/components/StatTile";
 import TeamSelector from "@/components/TeamSelector";
 import type { BacktestResults, TeamStatsPayload } from "@/lib/types";
 
-const COMPARE_TEAMS = ["Georgia", "Alabama"] as const;
+export const COMPARE_TEAMS = ["Georgia", "Alabama"] as const;
 
 interface DashboardResult {
   key: string;
   data: TeamStatsPayload | null;
+  error: string | null;
+}
+
+interface CompareResult {
+  key: string;
+  georgia: TeamStatsPayload | null;
+  alabama: TeamStatsPayload | null;
   error: string | null;
 }
 
@@ -26,6 +33,13 @@ interface DashboardProps {
    * key matches the initial team/year — later team/year changes always go
    * through the normal client fetch below. */
   initialData?: DashboardResult;
+  /** Same idea, for the Compare view: both COMPARE_TEAMS are prefetched
+   * server-side alongside initialData, so the first click on Compare is
+   * instant instead of firing two fresh fetches (one of which — Georgia —
+   * duplicates initialData anyway, since the page is locked to Georgia).
+   * Only consumed on the first effect run where compareOn is true and its
+   * key matches the current year — a later year change fetches fresh. */
+  initialCompareData?: CompareResult;
 }
 
 function pct(value: number | null | undefined, digits = 1) {
@@ -54,7 +68,13 @@ function yardLine(yardsToGoal: number | null | undefined) {
     : `opp ${(100 - fromOwnGoal).toFixed(0)}`;
 }
 
-export default function Dashboard({ team, year, backtest, initialData }: DashboardProps) {
+export default function Dashboard({
+  team,
+  year,
+  backtest,
+  initialData,
+  initialCompareData,
+}: DashboardProps) {
   const requestKey = `${team}|${year}`;
   const [result, setResult] = useState<DashboardResult | null>(initialData ?? null);
   const initialDataConsumed = useRef(false);
@@ -93,18 +113,32 @@ export default function Dashboard({ team, year, backtest, initialData }: Dashboa
   }, [team, year]);
 
   const [compareOn, setCompareOn] = useState(false);
-  const [compareResult, setCompareResult] = useState<{
-    key: string;
-    georgia: TeamStatsPayload | null;
-    alabama: TeamStatsPayload | null;
-    error: string | null;
-  } | null>(null);
+  const [compareResult, setCompareResult] = useState<CompareResult | null>(
+    initialCompareData ?? null,
+  );
+  const initialCompareDataConsumed = useRef(false);
 
   useEffect(() => {
     if (!compareOn) return;
 
-    const controller = new AbortController();
     const key = `compare|${year}`;
+
+    // Already loaded (or in flight) for this year — `result` is a
+    // dependency below so this effect re-runs whenever the main fetch
+    // resolves, but once compareResult is settled for `key` there's nothing
+    // left to do.
+    if (compareResult?.key === key) return;
+
+    // The first time Compare is switched on, reuse the server-fetched
+    // initialCompareData instead of re-fetching both teams — this also
+    // avoids re-fetching Georgia a second time, since the page is locked to
+    // Georgia and `result` above already has it.
+    if (!initialCompareDataConsumed.current) {
+      initialCompareDataConsumed.current = true;
+      if (initialCompareData?.key === key) return;
+    }
+
+    const controller = new AbortController();
 
     async function fetchTeam(teamName: string): Promise<TeamStatsPayload> {
       const res = await fetch(
@@ -115,7 +149,15 @@ export default function Dashboard({ team, year, backtest, initialData }: Dashboa
       return (await res.json()) as TeamStatsPayload;
     }
 
-    Promise.all([fetchTeam(COMPARE_TEAMS[0]), fetchTeam(COMPARE_TEAMS[1])])
+    // Georgia's data for this year is already in `result` (either from
+    // initialData or a prior client fetch) — reuse it instead of issuing a
+    // duplicate request for a team/year we've already loaded.
+    const georgiaPromise: Promise<TeamStatsPayload> =
+      team === COMPARE_TEAMS[0] && result?.key === `${COMPARE_TEAMS[0]}|${year}` && result.data
+        ? Promise.resolve(result.data)
+        : fetchTeam(COMPARE_TEAMS[0]);
+
+    Promise.all([georgiaPromise, fetchTeam(COMPARE_TEAMS[1])])
       .then(([georgiaData, alabamaData]) => {
         setCompareResult({ key, georgia: georgiaData, alabama: alabamaData, error: null });
       })
@@ -130,7 +172,7 @@ export default function Dashboard({ team, year, backtest, initialData }: Dashboa
       });
 
     return () => controller.abort();
-  }, [compareOn, year]);
+  }, [compareOn, year, team, result, compareResult]);
 
   const compareRequestKey = `compare|${year}`;
   const compareLoading = compareOn && compareResult?.key !== compareRequestKey;

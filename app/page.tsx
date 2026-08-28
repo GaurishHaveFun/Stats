@@ -1,6 +1,7 @@
-import Dashboard from "@/components/Dashboard";
+import Dashboard, { COMPARE_TEAMS } from "@/components/Dashboard";
 import { readBacktestResults } from "@/lib/backtest";
 import { getTeamStatsPayload } from "@/lib/team-stats";
+import type { TeamStatsPayload } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
@@ -24,16 +25,33 @@ export default async function Page({ searchParams }: PageProps<"/">) {
 
   // Fetched here (server-side) instead of in a client useEffect so the first
   // paint doesn't wait on an extra browser round trip (JS download + hydrate
-  // + fetch) after the page already loaded. Failures fall back to the
-  // client-side fetch in Dashboard, same as before this was added.
-  const initialKey = `${TEAM}|${year}`;
-  const initialData = await getTeamStatsPayload(TEAM, year)
-    .then((data) => ({ key: initialKey, data, error: null }))
-    .catch((err: unknown) => ({
-      key: initialKey,
-      data: null,
-      error: err instanceof Error ? err.message : "Failed to load stats",
-    }));
+  // + fetch) after the page already loaded. Both compare teams are fetched
+  // too (in the same Promise.all, so it costs no extra wall-clock time) so
+  // the Compare toggle is instant on first click instead of firing two more
+  // fetches — one of which would just duplicate the Georgia fetch below,
+  // since this page is locked to Georgia. Failures fall back to the
+  // client-side fetches in Dashboard, same as before this was added.
+  async function fetchTeamResult(teamName: string) {
+    return getTeamStatsPayload(teamName, year)
+      .then((data) => ({ data: data as TeamStatsPayload | null, error: null as string | null }))
+      .catch((err: unknown) => ({
+        data: null as TeamStatsPayload | null,
+        error: err instanceof Error ? err.message : `Failed to load stats for ${teamName}`,
+      }));
+  }
+
+  const [georgiaResult, alabamaResult] = await Promise.all([
+    fetchTeamResult(TEAM),
+    fetchTeamResult(COMPARE_TEAMS[1]),
+  ]);
+
+  const initialData = { key: `${TEAM}|${year}`, ...georgiaResult };
+  const initialCompareData = {
+    key: `compare|${year}`,
+    georgia: georgiaResult.data,
+    alabama: alabamaResult.data,
+    error: georgiaResult.error ?? alabamaResult.error,
+  };
 
   return (
     <main className="mx-auto w-full max-w-6xl px-6 py-10">
@@ -47,7 +65,13 @@ export default async function Page({ searchParams }: PageProps<"/">) {
         </p>
       </header>
 
-      <Dashboard team={TEAM} year={year} backtest={backtest} initialData={initialData} />
+      <Dashboard
+        team={TEAM}
+        year={year}
+        backtest={backtest}
+        initialData={initialData}
+        initialCompareData={initialCompareData}
+      />
     </main>
   );
 }
