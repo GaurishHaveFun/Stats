@@ -12,5 +12,57 @@
     "metricLabel": "takeaways",
     "value": 4,
     "detail": "Interceptions + fumble recoveries this season."
-  }
+  },
+  "efficiencyLeaderboard": [
+    {
+      "player": "London Humphreys",
+      "position": "WR",
+      "value": 0.695
+    },
+    {
+      "player": "Elyiss Williams",
+      "position": "TE",
+      "value": 0.682
+    },
+    {
+      "player": "Noah Thomas",
+      "position": "WR",
+      "value": 0.681
+    },
+    {
+      "player": "Colbie Young",
+      "position": "WR",
+      "value": 0.673
+    },
+    {
+      "player": "Lawson Luckie",
+      "position": "TE",
+      "value": 0.589
+    },
+    {
+      "player": "Oscar Delp",
+      "position": "TE",
+      "value": 0.57
+    },
+    {
+      "player": "Zachariah Branch",
+      "position": "WR",
+      "value": 0.569
+    },
+    {
+      "player": "Gunner Stockton",
+      "position": "QB",
+      "value": 0.375
+    },
+    {
+      "player": "Dillon Bell",
+      "position": "WR",
+      "value": 0.362
+    },
+    {
+      "player": "Chauncey Bowens",
+      "position": "RB",
+      "value": 0.151
+    }
+  ]
 }

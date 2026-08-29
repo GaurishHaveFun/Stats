@@ -12,5 +12,57 @@
     "metricLabel": "takeaways",
     "value": 5,
     "detail": "Interceptions + fumble recoveries this season."
-  }
+  },
+  "efficiencyLeaderboard": [
+    {
+      "player": "Rico Scott",
+      "position": "WR",
+      "value": 1.69
+    },
+    {
+      "player": "Cole Adams",
+      "position": "WR",
+      "value": 1.273
+    },
+    {
+      "player": "Robbie Ouzts",
+      "position": "TE",
+      "value": 1.228
+    },
+    {
+      "player": "Josh Cuevas",
+      "position": "TE",
+      "value": 1.118
+    },
+    {
+      "player": "Kobe Prentice",
+      "position": "WR",
+      "value": 1.112
+    },
+    {
+      "player": "Germie Bernard",
+      "position": "WR",
+      "value": 0.854
+    },
+    {
+      "player": "Ryan Williams",
+      "position": "WR",
+      "value": 0.789
+    },
+    {
+      "player": "Caleb Odom",
+      "position": "WR",
+      "value": 0.703
+    },
+    {
+      "player": "Jalen Milroe",
+      "position": "QB",
+      "value": 0.366
+    },
+    {
+      "player": "Ty Simpson",
+      "position": "QB",
+      "value": 0.311
+    }
+  ]
 }

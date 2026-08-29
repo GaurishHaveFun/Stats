@@ -12,5 +12,57 @@
     "metricLabel": "takeaways",
     "value": 4,
     "detail": "Interceptions + fumble recoveries this season."
-  }
+  },
+  "efficiencyLeaderboard": [
+    {
+      "player": "Rara Thomas",
+      "position": "WR",
+      "value": 1.305
+    },
+    {
+      "player": "Ladd McConkey",
+      "position": "WR",
+      "value": 1.212
+    },
+    {
+      "player": "C.J. Smith",
+      "position": "WR",
+      "value": 1.112
+    },
+    {
+      "player": "Arian Smith",
+      "position": "WR",
+      "value": 1.057
+    },
+    {
+      "player": "Marcus Rosemy",
+      "position": "WR",
+      "value": 1.031
+    },
+    {
+      "player": "Oscar Delp",
+      "position": "TE",
+      "value": 0.81
+    },
+    {
+      "player": "Brock Bowers",
+      "position": "TE",
+      "value": 0.807
+    },
+    {
+      "player": "Dominic Lovett",
+      "position": "WR",
+      "value": 0.787
+    },
+    {
+      "player": "Mekhi Mews",
+      "position": "WR",
+      "value": 0.763
+    },
+    {
+      "player": "Roderick Robinson II",
+      "position": "RB",
+      "value": 0.575
+    }
+  ]
 }

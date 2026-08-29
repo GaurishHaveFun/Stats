@@ -12,5 +12,57 @@
     "metricLabel": "takeaways",
     "value": 3,
     "detail": "Interceptions + fumble recoveries this season."
-  }
+  },
+  "efficiencyLeaderboard": [
+    {
+      "player": "Jermaine Burton",
+      "position": "WR",
+      "value": 1.05
+    },
+    {
+      "player": "Ja'Corey Brooks",
+      "position": "WR",
+      "value": 0.945
+    },
+    {
+      "player": "JoJo Earle",
+      "position": "WR",
+      "value": 0.872
+    },
+    {
+      "player": "Traeshon Holden",
+      "position": "WR",
+      "value": 0.867
+    },
+    {
+      "player": "Kendrick Law",
+      "position": "WR",
+      "value": 0.598
+    },
+    {
+      "player": "Isaiah Bond",
+      "position": "WR",
+      "value": 0.577
+    },
+    {
+      "player": "Trey Sanders",
+      "position": "RB",
+      "value": 0.562
+    },
+    {
+      "player": "Cameron Latu",
+      "position": "TE",
+      "value": 0.475
+    },
+    {
+      "player": "Bryce Young",
+      "position": "QB",
+      "value": 0.45
+    },
+    {
+      "player": "Kobe Prentice",
+      "position": "WR",
+      "value": 0.415
+    }
+  ]
 }

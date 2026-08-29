@@ -5,8 +5,9 @@ import { useState, type MouseEvent } from "react";
 import EvidencePanel, { type EvidencePanelProps } from "@/components/EvidencePanel";
 import GameTrendChart from "@/components/GameTrendChart";
 import Modal from "@/components/Modal";
+import PlayerLeaderboard from "@/components/PlayerLeaderboard";
 import Sparkline from "@/components/Sparkline";
-import type { PlayerHighlight, RankInfo, SeriesPoint } from "@/lib/types";
+import type { PlayerHighlight, PlayerLeaderboardEntry, RankInfo, SeriesPoint } from "@/lib/types";
 
 export type StatTileAccent = "gold" | "cyan";
 
@@ -34,6 +35,8 @@ export interface StatTileProps {
   accent: StatTileAccent;
   /** The player who led this stat this season, if CFBD has a per-player equivalent for it. */
   playerHighlight?: PlayerHighlight | null;
+  /** Top-N players leaderboard for this stat, shown as a scrollable chart in the modal. */
+  playerLeaderboard?: PlayerLeaderboardEntry[];
 }
 
 const ACCENT_VAR: Record<StatTileAccent, string> = {
@@ -127,6 +130,7 @@ export default function StatTile({
   showGameTable = false,
   accent,
   playerHighlight = null,
+  playerLeaderboard = [],
 }: StatTileProps) {
   const [open, setOpen] = useState(false);
 
@@ -238,6 +242,15 @@ export default function StatTile({
                   </div>
                   <p className="mt-1 text-xs text-[var(--text-muted)]">{playerHighlight.detail}</p>
                 </div>
+              ) : null}
+
+              {playerLeaderboard.length > 0 ? (
+                <PlayerLeaderboard
+                  title={`Top ${playerLeaderboard.length} players`}
+                  entries={playerLeaderboard}
+                  valueLabel={playerHighlight?.metricLabel ?? ""}
+                  accentColor={accentColor}
+                />
               ) : null}
 
               {evidence ? (

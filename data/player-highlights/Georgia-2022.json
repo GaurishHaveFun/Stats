@@ -12,5 +12,57 @@
     "metricLabel": "takeaways",
     "value": 5,
     "detail": "Interceptions + fumble recoveries this season."
-  }
+  },
+  "efficiencyLeaderboard": [
+    {
+      "player": "Dominick Blaylock",
+      "position": "WR",
+      "value": 1.405
+    },
+    {
+      "player": "Arian Smith",
+      "position": "WR",
+      "value": 1.331
+    },
+    {
+      "player": "Oscar Delp",
+      "position": "TE",
+      "value": 1.061
+    },
+    {
+      "player": "Brock Bowers",
+      "position": "TE",
+      "value": 0.85
+    },
+    {
+      "player": "Adonai Mitchell",
+      "position": "WR",
+      "value": 0.831
+    },
+    {
+      "player": "Darnell Washington",
+      "position": "TE",
+      "value": 0.827
+    },
+    {
+      "player": "Ladd McConkey",
+      "position": "WR",
+      "value": 0.748
+    },
+    {
+      "player": "Marcus Rosemy",
+      "position": "WR",
+      "value": 0.737
+    },
+    {
+      "player": "Dillon Bell",
+      "position": "WR",
+      "value": 0.578
+    },
+    {
+      "player": "Carson Beck",
+      "position": "QB",
+      "value": 0.567
+    }
+  ]
 }

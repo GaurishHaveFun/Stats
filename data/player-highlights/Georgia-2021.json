@@ -12,5 +12,57 @@
     "metricLabel": "takeaways",
     "value": 4,
     "detail": "Interceptions + fumble recoveries this season."
-  }
+  },
+  "efficiencyLeaderboard": [
+    {
+      "player": "Arian Smith",
+      "position": "WR",
+      "value": 1.987
+    },
+    {
+      "player": "Darnell Washington",
+      "position": "TE",
+      "value": 1.613
+    },
+    {
+      "player": "Jermaine Burton",
+      "position": "WR",
+      "value": 1.455
+    },
+    {
+      "player": "Brock Bowers",
+      "position": "TE",
+      "value": 0.917
+    },
+    {
+      "player": "Ladd McConkey",
+      "position": "WR",
+      "value": 0.797
+    },
+    {
+      "player": "Adonai Mitchell",
+      "position": "WR",
+      "value": 0.667
+    },
+    {
+      "player": "Stetson Bennett",
+      "position": "QB",
+      "value": 0.501
+    },
+    {
+      "player": "Kearis Jackson",
+      "position": "WR",
+      "value": 0.439
+    },
+    {
+      "player": "JT Daniels",
+      "position": "QB",
+      "value": 0.407
+    },
+    {
+      "player": "Kenny McIntosh",
+      "position": "RB",
+      "value": 0.37
+    }
+  ]
 }

@@ -421,6 +421,7 @@ export default function Dashboard({
           showGameTable
           accent="gold"
           playerHighlight={data?.playerHighlights?.efficiency ?? null}
+          playerLeaderboard={data?.playerHighlights?.efficiencyLeaderboard ?? []}
         />
 
         <StatTile

@@ -12,5 +12,57 @@
     "metricLabel": "takeaways",
     "value": 3,
     "detail": "Interceptions + fumble recoveries this season."
-  }
+  },
+  "efficiencyLeaderboard": [
+    {
+      "player": "Cameron Latu",
+      "position": "TE",
+      "value": 1.246
+    },
+    {
+      "player": "Jameson Williams",
+      "position": "WR",
+      "value": 1.022
+    },
+    {
+      "player": "Javon Baker",
+      "position": "WR",
+      "value": 0.965
+    },
+    {
+      "player": "Jahleel Billingsley",
+      "position": "TE",
+      "value": 0.725
+    },
+    {
+      "player": "Traeshon Holden",
+      "position": "WR",
+      "value": 0.626
+    },
+    {
+      "player": "John Metchie",
+      "position": "WR",
+      "value": 0.624
+    },
+    {
+      "player": "Slade Bolden",
+      "position": "WR",
+      "value": 0.511
+    },
+    {
+      "player": "Paul Tyson",
+      "position": "QB",
+      "value": 0.494
+    },
+    {
+      "player": "Bryce Young",
+      "position": "QB",
+      "value": 0.453
+    },
+    {
+      "player": "Jase McClellan",
+      "position": "RB",
+      "value": 0.338
+    }
+  ]
 }

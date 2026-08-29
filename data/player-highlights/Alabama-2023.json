@@ -12,5 +12,57 @@
     "metricLabel": "takeaways",
     "value": 5,
     "detail": "Interceptions + fumble recoveries this season."
-  }
+  },
+  "efficiencyLeaderboard": [
+    {
+      "player": "Jalen Hale",
+      "position": "WR",
+      "value": 1.362
+    },
+    {
+      "player": "Jermaine Burton",
+      "position": "WR",
+      "value": 1.209
+    },
+    {
+      "player": "C.J. Dippre",
+      "position": "TE",
+      "value": 1.157
+    },
+    {
+      "player": "Amari Niblack",
+      "position": "TE",
+      "value": 1.142
+    },
+    {
+      "player": "Kobe Prentice",
+      "position": "WR",
+      "value": 1.019
+    },
+    {
+      "player": "Malik Benson",
+      "position": "WR",
+      "value": 0.715
+    },
+    {
+      "player": "Isaiah Bond",
+      "position": "WR",
+      "value": 0.564
+    },
+    {
+      "player": "Jalen Milroe",
+      "position": "QB",
+      "value": 0.483
+    },
+    {
+      "player": "Kendrick Law",
+      "position": "WR",
+      "value": 0.369
+    },
+    {
+      "player": "Ty Simpson",
+      "position": "QB",
+      "value": 0.364
+    }
+  ]
 }

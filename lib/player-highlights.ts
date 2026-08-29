@@ -4,24 +4,26 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 
 import { getPlayerPPASeason, getPlayerSeasonStats } from "@/lib/cfbd";
-import type { PlayerHighlights, PlayerSeasonStatRow } from "@/lib/types";
+import type { PlayerHighlights, PlayerLeaderboardEntry, PlayerSeasonStatRow } from "@/lib/types";
 
 /** CFBD's PPA endpoint doesn't expose a play count, so we gate on cumulative total PPA
  * instead — below this, a player's average PPA is too likely to be a small-sample fluke
  * (e.g. one huge play in mop-up duty) to call them "most efficient". */
 const MIN_TOTAL_PPA = 5;
 
-function buildEfficiencyLeader(
-  ppaRows: Awaited<ReturnType<typeof getPlayerPPASeason>>,
-): PlayerHighlights["efficiency"] {
-  const qualified = ppaRows.filter(
-    (r) => typeof r.averagePPA?.all === "number" && (r.totalPPA?.all ?? 0) >= MIN_TOTAL_PPA,
-  );
-  if (!qualified.length) return null;
+const LEADERBOARD_SIZE = 10;
 
-  const leader = qualified.reduce((best, row) =>
-    (row.averagePPA.all as number) > (best.averagePPA.all as number) ? row : best,
-  );
+function qualifiedByPPA(ppaRows: Awaited<ReturnType<typeof getPlayerPPASeason>>) {
+  return ppaRows
+    .filter((r) => typeof r.averagePPA?.all === "number" && (r.totalPPA?.all ?? 0) >= MIN_TOTAL_PPA)
+    .sort((a, b) => (b.averagePPA.all as number) - (a.averagePPA.all as number));
+}
+
+function buildEfficiencyLeader(
+  qualified: ReturnType<typeof qualifiedByPPA>,
+): PlayerHighlights["efficiency"] {
+  const leader = qualified[0];
+  if (!leader) return null;
 
   return {
     player: leader.name,
@@ -30,6 +32,16 @@ function buildEfficiencyLeader(
     value: leader.averagePPA.all as number,
     detail: `${(leader.totalPPA.all as number).toFixed(1)} total PPA this season (min. ${MIN_TOTAL_PPA} to qualify).`,
   };
+}
+
+function buildEfficiencyLeaderboard(
+  qualified: ReturnType<typeof qualifiedByPPA>,
+): PlayerLeaderboardEntry[] {
+  return qualified.slice(0, LEADERBOARD_SIZE).map((row) => ({
+    player: row.name,
+    position: row.position,
+    value: row.averagePPA.all as number,
+  }));
 }
 
 /** Takeaways live in two separate CFBD categories: interceptions (statType "INT") and
@@ -76,10 +88,12 @@ export async function computePlayerHighlights(team: string, year: number): Promi
     getPlayerPPASeason(year, team).catch(() => []),
     getPlayerSeasonStats(year, team).catch(() => []),
   ]);
+  const qualified = qualifiedByPPA(ppaRows);
 
   return {
-    efficiency: buildEfficiencyLeader(ppaRows),
+    efficiency: buildEfficiencyLeader(qualified),
     turnovers: buildTurnoversLeader(seasonStats),
+    efficiencyLeaderboard: buildEfficiencyLeaderboard(qualified),
   };
 }
 

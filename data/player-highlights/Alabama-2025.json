@@ -12,5 +12,57 @@
     "metricLabel": "takeaways",
     "value": 4,
     "detail": "Interceptions + fumble recoveries this season."
-  }
+  },
+  "efficiencyLeaderboard": [
+    {
+      "player": "Isaiah Horton",
+      "position": "WR",
+      "value": 0.971
+    },
+    {
+      "player": "Kaleb Edwards",
+      "position": "TE",
+      "value": 0.683
+    },
+    {
+      "player": "Ryan Williams",
+      "position": "WR",
+      "value": 0.629
+    },
+    {
+      "player": "Josh Cuevas",
+      "position": "TE",
+      "value": 0.597
+    },
+    {
+      "player": "Germie Bernard",
+      "position": "WR",
+      "value": 0.586
+    },
+    {
+      "player": "Keelon Russell",
+      "position": "QB",
+      "value": 0.56
+    },
+    {
+      "player": "Lotzeir Brooks",
+      "position": "WR",
+      "value": 0.411
+    },
+    {
+      "player": "Rico Scott",
+      "position": "WR",
+      "value": 0.404
+    },
+    {
+      "player": "Austin Mack",
+      "position": "QB",
+      "value": 0.374
+    },
+    {
+      "player": "Ty Simpson",
+      "position": "QB",
+      "value": 0.331
+    }
+  ]
 }

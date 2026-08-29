@@ -12,5 +12,57 @@
     "metricLabel": "takeaways",
     "value": 4,
     "detail": "Interceptions + fumble recoveries this season."
-  }
+  },
+  "efficiencyLeaderboard": [
+    {
+      "player": "London Humphreys",
+      "position": "WR",
+      "value": 1.348
+    },
+    {
+      "player": "Arian Smith",
+      "position": "WR",
+      "value": 0.915
+    },
+    {
+      "player": "Colbie Young",
+      "position": "WR",
+      "value": 0.908
+    },
+    {
+      "player": "Lawson Luckie",
+      "position": "TE",
+      "value": 0.901
+    },
+    {
+      "player": "Oscar Delp",
+      "position": "TE",
+      "value": 0.839
+    },
+    {
+      "player": "Ben Yurosek",
+      "position": "TE",
+      "value": 0.788
+    },
+    {
+      "player": "Cash Jones",
+      "position": "RB",
+      "value": 0.553
+    },
+    {
+      "player": "Dillon Bell",
+      "position": "WR",
+      "value": 0.514
+    },
+    {
+      "player": "Anthony Evans III",
+      "position": "WR",
+      "value": 0.51
+    },
+    {
+      "player": "Dominic Lovett",
+      "position": "WR",
+      "value": 0.493
+    }
+  ]
 }

@@ -290,9 +290,18 @@ export interface PlayerHighlight {
   detail: string;
 }
 
+/** One row in a "top N players" leaderboard chart. */
+export interface PlayerLeaderboardEntry {
+  player: string;
+  position: string | null;
+  value: number;
+}
+
 export interface PlayerHighlights {
   efficiency: PlayerHighlight | null;
   turnovers: PlayerHighlight | null;
+  /** Top 10 players by average PPA/play (same qualification as `efficiency`). */
+  efficiencyLeaderboard: PlayerLeaderboardEntry[];
 }
 
 export interface TeamStatsPayload {
