@@ -7,9 +7,8 @@ import type { EvidencePanelProps } from "@/components/EvidencePanel";
 import FiveFactorsCompare from "@/components/FiveFactorsCompare";
 import StatTile from "@/components/StatTile";
 import TeamSelector from "@/components/TeamSelector";
+import { COMPARE_TEAMS } from "@/lib/constants";
 import type { BacktestResults, TeamStatsPayload } from "@/lib/types";
-
-export const COMPARE_TEAMS = ["Georgia", "Alabama"] as const;
 
 interface DashboardResult {
   key: string;

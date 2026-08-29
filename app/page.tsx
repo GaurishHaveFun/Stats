@@ -1,5 +1,6 @@
-import Dashboard, { COMPARE_TEAMS } from "@/components/Dashboard";
+import Dashboard from "@/components/Dashboard";
 import { readBacktestResults } from "@/lib/backtest";
+import { COMPARE_TEAMS } from "@/lib/constants";
 import { getTeamStatsPayload } from "@/lib/team-stats";
 import type { TeamStatsPayload } from "@/lib/types";
 
