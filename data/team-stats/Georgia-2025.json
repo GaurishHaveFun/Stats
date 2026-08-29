@@ -1,0 +1,556 @@
+{
+  "team": "Georgia",
+  "year": 2025,
+  "gamesPlayed": 13,
+  "returningProduction": {
+    "available": true,
+    "percentPPA": 0.372,
+    "percentPassingPPA": 0.132,
+    "percentRushingPPA": 0.378,
+    "percentReceivingPPA": 0.508,
+    "usage": 0.351,
+    "rank": {
+      "rank": 63,
+      "total": 134,
+      "percentile": 53.383458646616546
+    }
+  },
+  "passingDowns": {
+    "available": true,
+    "successRate": 0.31313131313131315,
+    "standardDownsSuccessRate": 0.5366197183098591,
+    "rank": {
+      "rank": 53,
+      "total": 136,
+      "percentile": 61.48148148148148
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "Marshall",
+        "value": 0.2727272727272727
+      },
+      {
+        "week": 2,
+        "opponent": "Austin Peay",
+        "value": 0.4375
+      },
+      {
+        "week": 3,
+        "opponent": "Tennessee",
+        "value": 0.23809523809523808
+      },
+      {
+        "week": 5,
+        "opponent": "Alabama",
+        "value": 0.23076923076923078
+      },
+      {
+        "week": 6,
+        "opponent": "Kentucky",
+        "value": 0.47619047619047616
+      },
+      {
+        "week": 7,
+        "opponent": "Auburn",
+        "value": 0.2608695652173913
+      },
+      {
+        "week": 8,
+        "opponent": "Ole Miss",
+        "value": 0.5384615384615384
+      },
+      {
+        "week": 10,
+        "opponent": "Florida",
+        "value": 0.14814814814814814
+      },
+      {
+        "week": 11,
+        "opponent": "Mississippi State",
+        "value": 0.42857142857142855
+      },
+      {
+        "week": 12,
+        "opponent": "Texas",
+        "value": 0.2777777777777778
+      },
+      {
+        "week": 13,
+        "opponent": "Charlotte",
+        "value": 0.3125
+      },
+      {
+        "week": 14,
+        "opponent": "Georgia Tech",
+        "value": 0.27586206896551724
+      },
+      {
+        "week": 15,
+        "opponent": "Alabama",
+        "value": 0.2857142857142857
+      }
+    ]
+  },
+  "powerSuccess": {
+    "available": true,
+    "successRate": 0.7428571428571429,
+    "rank": {
+      "rank": 49,
+      "total": 136,
+      "percentile": 64.44444444444444
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "Marshall",
+        "value": 0.8
+      },
+      {
+        "week": 2,
+        "opponent": "Austin Peay",
+        "value": 0.7142857142857143
+      },
+      {
+        "week": 3,
+        "opponent": "Tennessee",
+        "value": 0.75
+      },
+      {
+        "week": 5,
+        "opponent": "Alabama",
+        "value": 0.5
+      },
+      {
+        "week": 6,
+        "opponent": "Kentucky",
+        "value": 0.5
+      },
+      {
+        "week": 7,
+        "opponent": "Auburn",
+        "value": 0.5
+      },
+      {
+        "week": 8,
+        "opponent": "Ole Miss",
+        "value": 0.6666666666666666
+      },
+      {
+        "week": 10,
+        "opponent": "Florida",
+        "value": 0.3333333333333333
+      },
+      {
+        "week": 11,
+        "opponent": "Mississippi State",
+        "value": 1
+      },
+      {
+        "week": 12,
+        "opponent": "Texas",
+        "value": 1
+      },
+      {
+        "week": 13,
+        "opponent": "Charlotte",
+        "value": 1
+      },
+      {
+        "week": 14,
+        "opponent": "Georgia Tech",
+        "value": 1
+      },
+      {
+        "week": 15,
+        "opponent": "Alabama",
+        "value": 1
+      }
+    ]
+  },
+  "explosiveness": {
+    "available": true,
+    "explosiveness": 1.14675699481001,
+    "leagueAverage": 1.2484031330869971,
+    "rank": {
+      "rank": 123,
+      "total": 136,
+      "percentile": 9.62962962962963
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "Marshall",
+        "value": 1.281391412897487
+      },
+      {
+        "week": 2,
+        "opponent": "Austin Peay",
+        "value": 0.7037993854440838
+      },
+      {
+        "week": 3,
+        "opponent": "Tennessee",
+        "value": 1.1803542511984013
+      },
+      {
+        "week": 5,
+        "opponent": "Alabama",
+        "value": 1.2521989476719542
+      },
+      {
+        "week": 6,
+        "opponent": "Kentucky",
+        "value": 1.2121204703525612
+      },
+      {
+        "week": 7,
+        "opponent": "Auburn",
+        "value": 1.3039524705148984
+      },
+      {
+        "week": 8,
+        "opponent": "Ole Miss",
+        "value": 0.9848430280863167
+      },
+      {
+        "week": 10,
+        "opponent": "Florida",
+        "value": 1.4175850675023907
+      },
+      {
+        "week": 11,
+        "opponent": "Mississippi State",
+        "value": 1.360301105170558
+      },
+      {
+        "week": 12,
+        "opponent": "Texas",
+        "value": 1.1230128937364232
+      },
+      {
+        "week": 13,
+        "opponent": "Charlotte",
+        "value": 0.961092800003111
+      },
+      {
+        "week": 14,
+        "opponent": "Georgia Tech",
+        "value": 1.0618339493340465
+      },
+      {
+        "week": 15,
+        "opponent": "Alabama",
+        "value": 1.246365158977709
+      }
+    ]
+  },
+  "efficiency": {
+    "available": true,
+    "successRate": 0.47070506454816285,
+    "rank": {
+      "rank": 18,
+      "total": 136,
+      "percentile": 87.4074074074074
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "Marshall",
+        "value": 0.5
+      },
+      {
+        "week": 2,
+        "opponent": "Austin Peay",
+        "value": 0.618421052631579
+      },
+      {
+        "week": 3,
+        "opponent": "Tennessee",
+        "value": 0.4482758620689655
+      },
+      {
+        "week": 5,
+        "opponent": "Alabama",
+        "value": 0.4339622641509434
+      },
+      {
+        "week": 6,
+        "opponent": "Kentucky",
+        "value": 0.4857142857142857
+      },
+      {
+        "week": 7,
+        "opponent": "Auburn",
+        "value": 0.3333333333333333
+      },
+      {
+        "week": 8,
+        "opponent": "Ole Miss",
+        "value": 0.625
+      },
+      {
+        "week": 10,
+        "opponent": "Florida",
+        "value": 0.38028169014084506
+      },
+      {
+        "week": 11,
+        "opponent": "Mississippi State",
+        "value": 0.5584415584415584
+      },
+      {
+        "week": 12,
+        "opponent": "Texas",
+        "value": 0.4696969696969697
+      },
+      {
+        "week": 13,
+        "opponent": "Charlotte",
+        "value": 0.5733333333333334
+      },
+      {
+        "week": 14,
+        "opponent": "Georgia Tech",
+        "value": 0.34782608695652173
+      },
+      {
+        "week": 15,
+        "opponent": "Alabama",
+        "value": 0.36764705882352944
+      }
+    ]
+  },
+  "fieldPosition": {
+    "available": true,
+    "averageStart": 70.7,
+    "rank": {
+      "rank": 62,
+      "total": 136,
+      "percentile": 54.81481481481482
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "Marshall",
+        "value": 68.92307692307692
+      },
+      {
+        "week": 2,
+        "opponent": "Austin Peay",
+        "value": 73.0909090909091
+      },
+      {
+        "week": 3,
+        "opponent": "Tennessee",
+        "value": 73.21428571428571
+      },
+      {
+        "week": 5,
+        "opponent": "Alabama",
+        "value": 76.4
+      },
+      {
+        "week": 6,
+        "opponent": "Kentucky",
+        "value": 70.3
+      },
+      {
+        "week": 7,
+        "opponent": "Auburn",
+        "value": 69.0909090909091
+      },
+      {
+        "week": 8,
+        "opponent": "Ole Miss",
+        "value": 71.33333333333333
+      },
+      {
+        "week": 10,
+        "opponent": "Florida",
+        "value": 71.75
+      },
+      {
+        "week": 11,
+        "opponent": "Mississippi State",
+        "value": 70.0909090909091
+      },
+      {
+        "week": 12,
+        "opponent": "Texas",
+        "value": 70.81818181818181
+      },
+      {
+        "week": 13,
+        "opponent": "Charlotte",
+        "value": 68.72727272727273
+      },
+      {
+        "week": 14,
+        "opponent": "Georgia Tech",
+        "value": 76.22222222222223
+      },
+      {
+        "week": 15,
+        "opponent": "Alabama",
+        "value": 60.416666666666664
+      }
+    ]
+  },
+  "finishingDrives": {
+    "available": true,
+    "scoringOpportunities": 86,
+    "pointsPerOpportunity": 4.790697674418604,
+    "leagueAveragePointsPerOpportunity": 3.7441335345409583,
+    "rank": {
+      "rank": 7,
+      "total": 136,
+      "percentile": 95.55555555555556
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "Marshall",
+        "value": 6.428571428571429
+      },
+      {
+        "week": 2,
+        "opponent": "Austin Peay",
+        "value": 4.666666666666667
+      },
+      {
+        "week": 3,
+        "opponent": "Tennessee",
+        "value": 5.5
+      },
+      {
+        "week": 5,
+        "opponent": "Alabama",
+        "value": 5.25
+      },
+      {
+        "week": 6,
+        "opponent": "Kentucky",
+        "value": 5
+      },
+      {
+        "week": 7,
+        "opponent": "Auburn",
+        "value": 4
+      },
+      {
+        "week": 8,
+        "opponent": "Ole Miss",
+        "value": 5.125
+      },
+      {
+        "week": 10,
+        "opponent": "Florida",
+        "value": 4.8
+      },
+      {
+        "week": 11,
+        "opponent": "Mississippi State",
+        "value": 4.555555555555555
+      },
+      {
+        "week": 12,
+        "opponent": "Texas",
+        "value": 7
+      },
+      {
+        "week": 13,
+        "opponent": "Charlotte",
+        "value": 5
+      },
+      {
+        "week": 14,
+        "opponent": "Georgia Tech",
+        "value": 4
+      },
+      {
+        "week": 15,
+        "opponent": "Alabama",
+        "value": 7
+      }
+    ]
+  },
+  "turnovers": {
+    "available": true,
+    "turnovers": 13,
+    "turnoversForced": 13,
+    "margin": 0,
+    "rank": {
+      "rank": 74,
+      "total": 136,
+      "percentile": 45.925925925925924
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "Marshall",
+        "value": 0
+      },
+      {
+        "week": 2,
+        "opponent": "Austin Peay",
+        "value": -1
+      },
+      {
+        "week": 3,
+        "opponent": "Tennessee",
+        "value": 0
+      },
+      {
+        "week": 5,
+        "opponent": "Alabama",
+        "value": -1
+      },
+      {
+        "week": 6,
+        "opponent": "Kentucky",
+        "value": 0
+      },
+      {
+        "week": 7,
+        "opponent": "Auburn",
+        "value": 1
+      },
+      {
+        "week": 8,
+        "opponent": "Ole Miss",
+        "value": 0
+      },
+      {
+        "week": 10,
+        "opponent": "Florida",
+        "value": -1
+      },
+      {
+        "week": 11,
+        "opponent": "Mississippi State",
+        "value": 0
+      },
+      {
+        "week": 12,
+        "opponent": "Texas",
+        "value": 0
+      },
+      {
+        "week": 13,
+        "opponent": "Charlotte",
+        "value": 1
+      },
+      {
+        "week": 14,
+        "opponent": "Georgia Tech",
+        "value": 0
+      },
+      {
+        "week": 15,
+        "opponent": "Alabama",
+        "value": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,556 @@
+{
+  "team": "Alabama",
+  "year": 2021,
+  "gamesPlayed": 13,
+  "returningProduction": {
+    "available": true,
+    "percentPPA": 0.192,
+    "percentPassingPPA": 0.058,
+    "percentRushingPPA": 0.327,
+    "percentReceivingPPA": 0.262,
+    "usage": 0.26,
+    "rank": {
+      "rank": 126,
+      "total": 128,
+      "percentile": 1.574803149606299
+    }
+  },
+  "passingDowns": {
+    "available": true,
+    "successRate": 0.41297935103244837,
+    "standardDownsSuccessRate": 0.5025641025641026,
+    "rank": {
+      "rank": 4,
+      "total": 130,
+      "percentile": 97.67441860465115
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "Miami",
+        "value": 0.42105263157894735
+      },
+      {
+        "week": 2,
+        "opponent": "Mercer",
+        "value": 0.2631578947368421
+      },
+      {
+        "week": 3,
+        "opponent": "Florida",
+        "value": 0.3888888888888889
+      },
+      {
+        "week": 4,
+        "opponent": "Southern Miss",
+        "value": 0.38095238095238093
+      },
+      {
+        "week": 5,
+        "opponent": "Ole Miss",
+        "value": 0.4375
+      },
+      {
+        "week": 6,
+        "opponent": "Texas A&M",
+        "value": 0.47368421052631576
+      },
+      {
+        "week": 7,
+        "opponent": "Mississippi State",
+        "value": 0.42105263157894735
+      },
+      {
+        "week": 8,
+        "opponent": "Tennessee",
+        "value": 0.5151515151515151
+      },
+      {
+        "week": 10,
+        "opponent": "LSU",
+        "value": 0.43478260869565216
+      },
+      {
+        "week": 11,
+        "opponent": "New Mexico State",
+        "value": 0.55
+      },
+      {
+        "week": 12,
+        "opponent": "Arkansas",
+        "value": 0.52
+      },
+      {
+        "week": 13,
+        "opponent": "Auburn",
+        "value": 0.34210526315789475
+      },
+      {
+        "week": 14,
+        "opponent": "Georgia",
+        "value": 0.4782608695652174
+      }
+    ]
+  },
+  "powerSuccess": {
+    "available": true,
+    "successRate": 0.7435897435897436,
+    "rank": {
+      "rank": 56,
+      "total": 130,
+      "percentile": 57.36434108527132
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "Miami",
+        "value": 0.4
+      },
+      {
+        "week": 2,
+        "opponent": "Mercer",
+        "value": 0.8333333333333334
+      },
+      {
+        "week": 3,
+        "opponent": "Florida",
+        "value": 0.8
+      },
+      {
+        "week": 4,
+        "opponent": "Southern Miss",
+        "value": 0.8
+      },
+      {
+        "week": 5,
+        "opponent": "Ole Miss",
+        "value": 0.7
+      },
+      {
+        "week": 6,
+        "opponent": "Texas A&M",
+        "value": 0.75
+      },
+      {
+        "week": 7,
+        "opponent": "Mississippi State",
+        "value": 0.75
+      },
+      {
+        "week": 8,
+        "opponent": "Tennessee",
+        "value": 0.75
+      },
+      {
+        "week": 10,
+        "opponent": "LSU",
+        "value": 0.75
+      },
+      {
+        "week": 11,
+        "opponent": "New Mexico State",
+        "value": 1
+      },
+      {
+        "week": 12,
+        "opponent": "Arkansas",
+        "value": 0.8
+      },
+      {
+        "week": 13,
+        "opponent": "Auburn",
+        "value": 0
+      },
+      {
+        "week": 14,
+        "opponent": "Georgia",
+        "value": 0.6666666666666666
+      }
+    ]
+  },
+  "explosiveness": {
+    "available": true,
+    "explosiveness": 1.3152483200627871,
+    "leagueAverage": 1.2631101860658287,
+    "rank": {
+      "rank": 38,
+      "total": 130,
+      "percentile": 71.31782945736434
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "Miami",
+        "value": 1.3573789107386853
+      },
+      {
+        "week": 2,
+        "opponent": "Mercer",
+        "value": 1.3745592100623267
+      },
+      {
+        "week": 3,
+        "opponent": "Florida",
+        "value": 0.9902047518585755
+      },
+      {
+        "week": 4,
+        "opponent": "Southern Miss",
+        "value": 2.043360536017689
+      },
+      {
+        "week": 5,
+        "opponent": "Ole Miss",
+        "value": 1.0630623186653638
+      },
+      {
+        "week": 6,
+        "opponent": "Texas A&M",
+        "value": 1.216726091575951
+      },
+      {
+        "week": 7,
+        "opponent": "Mississippi State",
+        "value": 1.531785751784081
+      },
+      {
+        "week": 8,
+        "opponent": "Tennessee",
+        "value": 1.3678155288069436
+      },
+      {
+        "week": 10,
+        "opponent": "LSU",
+        "value": 1.330718149316665
+      },
+      {
+        "week": 11,
+        "opponent": "New Mexico State",
+        "value": 1.3031226658298563
+      },
+      {
+        "week": 12,
+        "opponent": "Arkansas",
+        "value": 1.3387928903194606
+      },
+      {
+        "week": 13,
+        "opponent": "Auburn",
+        "value": 1.3373977462893132
+      },
+      {
+        "week": 14,
+        "opponent": "Georgia",
+        "value": 1.4953951133245689
+      }
+    ]
+  },
+  "efficiency": {
+    "available": true,
+    "successRate": 0.47542448614834676,
+    "rank": {
+      "rank": 21,
+      "total": 130,
+      "percentile": 84.49612403100775
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "Miami",
+        "value": 0.5
+      },
+      {
+        "week": 2,
+        "opponent": "Mercer",
+        "value": 0.4461538461538462
+      },
+      {
+        "week": 3,
+        "opponent": "Florida",
+        "value": 0.49206349206349204
+      },
+      {
+        "week": 4,
+        "opponent": "Southern Miss",
+        "value": 0.4745762711864407
+      },
+      {
+        "week": 5,
+        "opponent": "Ole Miss",
+        "value": 0.5263157894736842
+      },
+      {
+        "week": 6,
+        "opponent": "Texas A&M",
+        "value": 0.4634146341463415
+      },
+      {
+        "week": 7,
+        "opponent": "Mississippi State",
+        "value": 0.5072463768115942
+      },
+      {
+        "week": 8,
+        "opponent": "Tennessee",
+        "value": 0.4673913043478261
+      },
+      {
+        "week": 10,
+        "opponent": "LSU",
+        "value": 0.42857142857142855
+      },
+      {
+        "week": 11,
+        "opponent": "New Mexico State",
+        "value": 0.5769230769230769
+      },
+      {
+        "week": 12,
+        "opponent": "Arkansas",
+        "value": 0.5394736842105263
+      },
+      {
+        "week": 13,
+        "opponent": "Auburn",
+        "value": 0.3333333333333333
+      },
+      {
+        "week": 14,
+        "opponent": "Georgia",
+        "value": 0.4714285714285714
+      }
+    ]
+  },
+  "fieldPosition": {
+    "available": true,
+    "averageStart": 71,
+    "rank": {
+      "rank": 63,
+      "total": 130,
+      "percentile": 51.93798449612403
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "Miami",
+        "value": 69.5
+      },
+      {
+        "week": 2,
+        "opponent": "Mercer",
+        "value": 62.25
+      },
+      {
+        "week": 3,
+        "opponent": "Florida",
+        "value": 70.5
+      },
+      {
+        "week": 4,
+        "opponent": "Southern Miss",
+        "value": 64.07692307692308
+      },
+      {
+        "week": 5,
+        "opponent": "Ole Miss",
+        "value": 64.2
+      },
+      {
+        "week": 6,
+        "opponent": "Texas A&M",
+        "value": 69.58333333333333
+      },
+      {
+        "week": 7,
+        "opponent": "Mississippi State",
+        "value": 72.63636363636364
+      },
+      {
+        "week": 8,
+        "opponent": "Tennessee",
+        "value": 67.28571428571429
+      },
+      {
+        "week": 10,
+        "opponent": "LSU",
+        "value": 65.75
+      },
+      {
+        "week": 11,
+        "opponent": "New Mexico State",
+        "value": 65.15384615384616
+      },
+      {
+        "week": 12,
+        "opponent": "Arkansas",
+        "value": 71.07692307692308
+      },
+      {
+        "week": 13,
+        "opponent": "Auburn",
+        "value": 72.33333333333333
+      },
+      {
+        "week": 14,
+        "opponent": "Georgia",
+        "value": 77.83333333333333
+      }
+    ]
+  },
+  "finishingDrives": {
+    "available": true,
+    "scoringOpportunities": 101,
+    "pointsPerOpportunity": 4.534653465346535,
+    "leagueAveragePointsPerOpportunity": 3.81330078302611,
+    "rank": {
+      "rank": 15,
+      "total": 130,
+      "percentile": 89.14728682170544
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "Miami",
+        "value": 5.5
+      },
+      {
+        "week": 2,
+        "opponent": "Mercer",
+        "value": 5.125
+      },
+      {
+        "week": 3,
+        "opponent": "Florida",
+        "value": 6.2
+      },
+      {
+        "week": 4,
+        "opponent": "Southern Miss",
+        "value": 6.3
+      },
+      {
+        "week": 5,
+        "opponent": "Ole Miss",
+        "value": 6
+      },
+      {
+        "week": 6,
+        "opponent": "Texas A&M",
+        "value": 4.285714285714286
+      },
+      {
+        "week": 7,
+        "opponent": "Mississippi State",
+        "value": 7
+      },
+      {
+        "week": 8,
+        "opponent": "Tennessee",
+        "value": 5.2
+      },
+      {
+        "week": 10,
+        "opponent": "LSU",
+        "value": 4.2
+      },
+      {
+        "week": 11,
+        "opponent": "New Mexico State",
+        "value": 5.9
+      },
+      {
+        "week": 12,
+        "opponent": "Arkansas",
+        "value": 3.727272727272727
+      },
+      {
+        "week": 13,
+        "opponent": "Auburn",
+        "value": 3.857142857142857
+      },
+      {
+        "week": 14,
+        "opponent": "Georgia",
+        "value": 4.857142857142857
+      }
+    ]
+  },
+  "turnovers": {
+    "available": true,
+    "turnovers": 13,
+    "turnoversForced": 21,
+    "margin": 8,
+    "rank": {
+      "rank": 19,
+      "total": 130,
+      "percentile": 86.04651162790698
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "Miami",
+        "value": 2
+      },
+      {
+        "week": 2,
+        "opponent": "Mercer",
+        "value": 2
+      },
+      {
+        "week": 3,
+        "opponent": "Florida",
+        "value": 1
+      },
+      {
+        "week": 4,
+        "opponent": "Southern Miss",
+        "value": 0
+      },
+      {
+        "week": 5,
+        "opponent": "Ole Miss",
+        "value": 0
+      },
+      {
+        "week": 6,
+        "opponent": "Texas A&M",
+        "value": -1
+      },
+      {
+        "week": 7,
+        "opponent": "Mississippi State",
+        "value": 3
+      },
+      {
+        "week": 8,
+        "opponent": "Tennessee",
+        "value": 0
+      },
+      {
+        "week": 10,
+        "opponent": "LSU",
+        "value": 1
+      },
+      {
+        "week": 11,
+        "opponent": "New Mexico State",
+        "value": 0
+      },
+      {
+        "week": 12,
+        "opponent": "Arkansas",
+        "value": 0
+      },
+      {
+        "week": 13,
+        "opponent": "Auburn",
+        "value": 0
+      },
+      {
+        "week": 14,
+        "opponent": "Georgia",
+        "value": 2
+      }
+    ]
+  }
+}

@@ -1,0 +1,521 @@
+{
+  "team": "Alabama",
+  "year": 2024,
+  "gamesPlayed": 12,
+  "returningProduction": {
+    "available": true,
+    "percentPPA": 0.602,
+    "percentPassingPPA": 1.009,
+    "percentRushingPPA": 0.699,
+    "percentReceivingPPA": 0.303,
+    "usage": 0.547,
+    "rank": {
+      "rank": 39,
+      "total": 133,
+      "percentile": 71.21212121212122
+    }
+  },
+  "passingDowns": {
+    "available": true,
+    "successRate": 0.3218884120171674,
+    "standardDownsSuccessRate": 0.5106382978723404,
+    "rank": {
+      "rank": 62,
+      "total": 134,
+      "percentile": 54.13533834586466
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "Western Kentucky",
+        "value": 0.6
+      },
+      {
+        "week": 2,
+        "opponent": "South Florida",
+        "value": 0.3333333333333333
+      },
+      {
+        "week": 3,
+        "opponent": "Wisconsin",
+        "value": 0.25
+      },
+      {
+        "week": 5,
+        "opponent": "Georgia",
+        "value": 0.16666666666666666
+      },
+      {
+        "week": 6,
+        "opponent": "Vanderbilt",
+        "value": 0.45454545454545453
+      },
+      {
+        "week": 7,
+        "opponent": "South Carolina",
+        "value": 0.26666666666666666
+      },
+      {
+        "week": 8,
+        "opponent": "Tennessee",
+        "value": 0.2
+      },
+      {
+        "week": 9,
+        "opponent": "Missouri",
+        "value": 0.3
+      },
+      {
+        "week": 11,
+        "opponent": "LSU",
+        "value": 0.5
+      },
+      {
+        "week": 12,
+        "opponent": "Mercer",
+        "value": 0.4444444444444444
+      },
+      {
+        "week": 13,
+        "opponent": "Oklahoma",
+        "value": 0.25
+      },
+      {
+        "week": 14,
+        "opponent": "Auburn",
+        "value": 0.47619047619047616
+      }
+    ]
+  },
+  "powerSuccess": {
+    "available": true,
+    "successRate": 0.7571428571428571,
+    "rank": {
+      "rank": 49,
+      "total": 134,
+      "percentile": 63.90977443609023
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "Western Kentucky",
+        "value": 0.625
+      },
+      {
+        "week": 2,
+        "opponent": "South Florida",
+        "value": 0.5
+      },
+      {
+        "week": 3,
+        "opponent": "Wisconsin",
+        "value": 1
+      },
+      {
+        "week": 5,
+        "opponent": "Georgia",
+        "value": 0.5
+      },
+      {
+        "week": 6,
+        "opponent": "Vanderbilt",
+        "value": 0.6666666666666666
+      },
+      {
+        "week": 7,
+        "opponent": "South Carolina",
+        "value": 0.875
+      },
+      {
+        "week": 8,
+        "opponent": "Tennessee",
+        "value": 1
+      },
+      {
+        "week": 9,
+        "opponent": "Missouri",
+        "value": 1
+      },
+      {
+        "week": 11,
+        "opponent": "LSU",
+        "value": 0.6363636363636364
+      },
+      {
+        "week": 12,
+        "opponent": "Mercer",
+        "value": 0.625
+      },
+      {
+        "week": 13,
+        "opponent": "Oklahoma",
+        "value": 0.75
+      },
+      {
+        "week": 14,
+        "opponent": "Auburn",
+        "value": 0.8571428571428571
+      }
+    ]
+  },
+  "explosiveness": {
+    "available": true,
+    "explosiveness": 1.3053765692140382,
+    "leagueAverage": 1.266678871795893,
+    "rank": {
+      "rank": 40,
+      "total": 134,
+      "percentile": 70.67669172932331
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "Western Kentucky",
+        "value": 1.8654192229517153
+      },
+      {
+        "week": 2,
+        "opponent": "South Florida",
+        "value": 1.3245133608073014
+      },
+      {
+        "week": 3,
+        "opponent": "Wisconsin",
+        "value": 1.4055815910587264
+      },
+      {
+        "week": 5,
+        "opponent": "Georgia",
+        "value": 1.4157432387199846
+      },
+      {
+        "week": 6,
+        "opponent": "Vanderbilt",
+        "value": 1.4998594757929475
+      },
+      {
+        "week": 7,
+        "opponent": "South Carolina",
+        "value": 1.1167299194056628
+      },
+      {
+        "week": 8,
+        "opponent": "Tennessee",
+        "value": 1.0400951758381705
+      },
+      {
+        "week": 9,
+        "opponent": "Missouri",
+        "value": 1.3015190019166114
+      },
+      {
+        "week": 11,
+        "opponent": "LSU",
+        "value": 1.3356196496764903
+      },
+      {
+        "week": 12,
+        "opponent": "Mercer",
+        "value": 1.3960804427720794
+      },
+      {
+        "week": 13,
+        "opponent": "Oklahoma",
+        "value": 1.0588066746561582
+      },
+      {
+        "week": 14,
+        "opponent": "Auburn",
+        "value": 1.011815521648911
+      }
+    ]
+  },
+  "efficiency": {
+    "available": true,
+    "successRate": 0.4585308056872038,
+    "rank": {
+      "rank": 28,
+      "total": 134,
+      "percentile": 79.69924812030075
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "Western Kentucky",
+        "value": 0.49230769230769234
+      },
+      {
+        "week": 2,
+        "opponent": "South Florida",
+        "value": 0.40298507462686567
+      },
+      {
+        "week": 3,
+        "opponent": "Wisconsin",
+        "value": 0.48214285714285715
+      },
+      {
+        "week": 5,
+        "opponent": "Georgia",
+        "value": 0.4714285714285714
+      },
+      {
+        "week": 6,
+        "opponent": "Vanderbilt",
+        "value": 0.5555555555555556
+      },
+      {
+        "week": 7,
+        "opponent": "South Carolina",
+        "value": 0.4918032786885246
+      },
+      {
+        "week": 8,
+        "opponent": "Tennessee",
+        "value": 0.36363636363636365
+      },
+      {
+        "week": 9,
+        "opponent": "Missouri",
+        "value": 0.47619047619047616
+      },
+      {
+        "week": 11,
+        "opponent": "LSU",
+        "value": 0.5
+      },
+      {
+        "week": 12,
+        "opponent": "Mercer",
+        "value": 0.5324675324675324
+      },
+      {
+        "week": 13,
+        "opponent": "Oklahoma",
+        "value": 0.3684210526315789
+      },
+      {
+        "week": 14,
+        "opponent": "Auburn",
+        "value": 0.48717948717948717
+      }
+    ]
+  },
+  "fieldPosition": {
+    "available": true,
+    "averageStart": 70.2,
+    "rank": {
+      "rank": 54,
+      "total": 134,
+      "percentile": 60.150375939849624
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "Western Kentucky",
+        "value": 64.64285714285714
+      },
+      {
+        "week": 2,
+        "opponent": "South Florida",
+        "value": 67.375
+      },
+      {
+        "week": 3,
+        "opponent": "Wisconsin",
+        "value": 61.166666666666664
+      },
+      {
+        "week": 5,
+        "opponent": "Georgia",
+        "value": 67.71428571428571
+      },
+      {
+        "week": 6,
+        "opponent": "Vanderbilt",
+        "value": 78.1
+      },
+      {
+        "week": 7,
+        "opponent": "South Carolina",
+        "value": 67.4
+      },
+      {
+        "week": 8,
+        "opponent": "Tennessee",
+        "value": 73.14285714285714
+      },
+      {
+        "week": 9,
+        "opponent": "Missouri",
+        "value": 75.5
+      },
+      {
+        "week": 11,
+        "opponent": "LSU",
+        "value": 67.2
+      },
+      {
+        "week": 12,
+        "opponent": "Mercer",
+        "value": 71.3
+      },
+      {
+        "week": 13,
+        "opponent": "Oklahoma",
+        "value": 76.3
+      },
+      {
+        "week": 14,
+        "opponent": "Auburn",
+        "value": 72.25
+      }
+    ]
+  },
+  "finishingDrives": {
+    "available": true,
+    "scoringOpportunities": 78,
+    "pointsPerOpportunity": 4.705128205128205,
+    "leagueAveragePointsPerOpportunity": 3.8963061059052513,
+    "rank": {
+      "rank": 9,
+      "total": 134,
+      "percentile": 93.98496240601504
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "Western Kentucky",
+        "value": 6.3
+      },
+      {
+        "week": 2,
+        "opponent": "South Florida",
+        "value": 5.25
+      },
+      {
+        "week": 3,
+        "opponent": "Wisconsin",
+        "value": 6
+      },
+      {
+        "week": 5,
+        "opponent": "Georgia",
+        "value": 4.75
+      },
+      {
+        "week": 6,
+        "opponent": "Vanderbilt",
+        "value": 7
+      },
+      {
+        "week": 7,
+        "opponent": "South Carolina",
+        "value": 5.6
+      },
+      {
+        "week": 8,
+        "opponent": "Tennessee",
+        "value": 2.8333333333333335
+      },
+      {
+        "week": 9,
+        "opponent": "Missouri",
+        "value": 4.857142857142857
+      },
+      {
+        "week": 11,
+        "opponent": "LSU",
+        "value": 5.25
+      },
+      {
+        "week": 12,
+        "opponent": "Mercer",
+        "value": 6.428571428571429
+      },
+      {
+        "week": 13,
+        "opponent": "Oklahoma",
+        "value": 1
+      },
+      {
+        "week": 14,
+        "opponent": "Auburn",
+        "value": 5.6
+      }
+    ]
+  },
+  "turnovers": {
+    "available": true,
+    "turnovers": 21,
+    "turnoversForced": 28,
+    "margin": 7,
+    "rank": {
+      "rank": 32,
+      "total": 134,
+      "percentile": 76.69172932330827
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "Western Kentucky",
+        "value": 1
+      },
+      {
+        "week": 2,
+        "opponent": "South Florida",
+        "value": -3
+      },
+      {
+        "week": 3,
+        "opponent": "Wisconsin",
+        "value": 2
+      },
+      {
+        "week": 5,
+        "opponent": "Georgia",
+        "value": 3
+      },
+      {
+        "week": 6,
+        "opponent": "Vanderbilt",
+        "value": -2
+      },
+      {
+        "week": 7,
+        "opponent": "South Carolina",
+        "value": 2
+      },
+      {
+        "week": 8,
+        "opponent": "Tennessee",
+        "value": 1
+      },
+      {
+        "week": 9,
+        "opponent": "Missouri",
+        "value": 3
+      },
+      {
+        "week": 11,
+        "opponent": "LSU",
+        "value": 3
+      },
+      {
+        "week": 12,
+        "opponent": "Mercer",
+        "value": 3
+      },
+      {
+        "week": 13,
+        "opponent": "Oklahoma",
+        "value": -2
+      },
+      {
+        "week": 14,
+        "opponent": "Auburn",
+        "value": -2
+      }
+    ]
+  }
+}

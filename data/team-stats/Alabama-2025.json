@@ -1,0 +1,556 @@
+{
+  "team": "Alabama",
+  "year": 2025,
+  "gamesPlayed": 13,
+  "returningProduction": {
+    "available": true,
+    "percentPPA": 0.433,
+    "percentPassingPPA": 0.394,
+    "percentRushingPPA": 0.208,
+    "percentReceivingPPA": 0.571,
+    "usage": 0.395,
+    "rank": {
+      "rank": 52,
+      "total": 134,
+      "percentile": 61.65413533834586
+    }
+  },
+  "passingDowns": {
+    "available": true,
+    "successRate": 0.3310810810810811,
+    "standardDownsSuccessRate": 0.475177304964539,
+    "rank": {
+      "rank": 36,
+      "total": 136,
+      "percentile": 74.07407407407408
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "Florida State",
+        "value": 0.2692307692307692
+      },
+      {
+        "week": 2,
+        "opponent": "UL Monroe",
+        "value": 0.4375
+      },
+      {
+        "week": 3,
+        "opponent": "Wisconsin",
+        "value": 0.3333333333333333
+      },
+      {
+        "week": 5,
+        "opponent": "Georgia",
+        "value": 0.4444444444444444
+      },
+      {
+        "week": 6,
+        "opponent": "Vanderbilt",
+        "value": 0.3684210526315789
+      },
+      {
+        "week": 7,
+        "opponent": "Missouri",
+        "value": 0.3888888888888889
+      },
+      {
+        "week": 8,
+        "opponent": "Tennessee",
+        "value": 0.26666666666666666
+      },
+      {
+        "week": 9,
+        "opponent": "South Carolina",
+        "value": 0.3888888888888889
+      },
+      {
+        "week": 11,
+        "opponent": "LSU",
+        "value": 0.3076923076923077
+      },
+      {
+        "week": 12,
+        "opponent": "Oklahoma",
+        "value": 0.391304347826087
+      },
+      {
+        "week": 13,
+        "opponent": "Eastern Illinois",
+        "value": 0.5833333333333334
+      },
+      {
+        "week": 14,
+        "opponent": "Auburn",
+        "value": 0.2
+      },
+      {
+        "week": 15,
+        "opponent": "Georgia",
+        "value": 0.16666666666666666
+      }
+    ]
+  },
+  "powerSuccess": {
+    "available": true,
+    "successRate": 0.6774193548387096,
+    "rank": {
+      "rank": 98,
+      "total": 136,
+      "percentile": 28.14814814814815
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "Florida State",
+        "value": 0.6666666666666666
+      },
+      {
+        "week": 2,
+        "opponent": "UL Monroe",
+        "value": 0.75
+      },
+      {
+        "week": 3,
+        "opponent": "Wisconsin",
+        "value": 1
+      },
+      {
+        "week": 5,
+        "opponent": "Georgia",
+        "value": 0.6
+      },
+      {
+        "week": 6,
+        "opponent": "Vanderbilt",
+        "value": 0.75
+      },
+      {
+        "week": 7,
+        "opponent": "Missouri",
+        "value": 0.5
+      },
+      {
+        "week": 8,
+        "opponent": "Tennessee",
+        "value": 0.6666666666666666
+      },
+      {
+        "week": 9,
+        "opponent": "South Carolina",
+        "value": 0.3333333333333333
+      },
+      {
+        "week": 11,
+        "opponent": "LSU",
+        "value": 0.3333333333333333
+      },
+      {
+        "week": 12,
+        "opponent": "Oklahoma",
+        "value": 0.7
+      },
+      {
+        "week": 13,
+        "opponent": "Eastern Illinois",
+        "value": 0.8333333333333334
+      },
+      {
+        "week": 14,
+        "opponent": "Auburn",
+        "value": 1
+      },
+      {
+        "week": 15,
+        "opponent": "Georgia",
+        "value": 0
+      }
+    ]
+  },
+  "explosiveness": {
+    "available": true,
+    "explosiveness": 1.2715618020794475,
+    "leagueAverage": 1.2484031330869971,
+    "rank": {
+      "rank": 48,
+      "total": 136,
+      "percentile": 65.18518518518519
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "Florida State",
+        "value": 1.366452788630703
+      },
+      {
+        "week": 2,
+        "opponent": "UL Monroe",
+        "value": 1.4598507291790894
+      },
+      {
+        "week": 3,
+        "opponent": "Wisconsin",
+        "value": 1.4557095640354045
+      },
+      {
+        "week": 5,
+        "opponent": "Georgia",
+        "value": 1.3763132862747307
+      },
+      {
+        "week": 6,
+        "opponent": "Vanderbilt",
+        "value": 1.3245552637579083
+      },
+      {
+        "week": 7,
+        "opponent": "Missouri",
+        "value": 1.2191482447265063
+      },
+      {
+        "week": 8,
+        "opponent": "Tennessee",
+        "value": 1.1258835790992106
+      },
+      {
+        "week": 9,
+        "opponent": "South Carolina",
+        "value": 1.344032455044724
+      },
+      {
+        "week": 11,
+        "opponent": "LSU",
+        "value": 1.4596262671097064
+      },
+      {
+        "week": 12,
+        "opponent": "Oklahoma",
+        "value": 1.2074243651795946
+      },
+      {
+        "week": 13,
+        "opponent": "Eastern Illinois",
+        "value": 0.9798108202523242
+      },
+      {
+        "week": 14,
+        "opponent": "Auburn",
+        "value": 0.981144924366621
+      },
+      {
+        "week": 15,
+        "opponent": "Georgia",
+        "value": 1.3016053936279703
+      }
+    ]
+  },
+  "efficiency": {
+    "available": true,
+    "successRate": 0.4325674325674326,
+    "rank": {
+      "rank": 56,
+      "total": 136,
+      "percentile": 59.25925925925925
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "Florida State",
+        "value": 0.375
+      },
+      {
+        "week": 2,
+        "opponent": "UL Monroe",
+        "value": 0.5797101449275363
+      },
+      {
+        "week": 3,
+        "opponent": "Wisconsin",
+        "value": 0.5384615384615384
+      },
+      {
+        "week": 5,
+        "opponent": "Georgia",
+        "value": 0.4025974025974026
+      },
+      {
+        "week": 6,
+        "opponent": "Vanderbilt",
+        "value": 0.4927536231884058
+      },
+      {
+        "week": 7,
+        "opponent": "Missouri",
+        "value": 0.4
+      },
+      {
+        "week": 8,
+        "opponent": "Tennessee",
+        "value": 0.5081967213114754
+      },
+      {
+        "week": 9,
+        "opponent": "South Carolina",
+        "value": 0.42424242424242425
+      },
+      {
+        "week": 11,
+        "opponent": "LSU",
+        "value": 0.34375
+      },
+      {
+        "week": 12,
+        "opponent": "Oklahoma",
+        "value": 0.44871794871794873
+      },
+      {
+        "week": 13,
+        "opponent": "Eastern Illinois",
+        "value": 0.65
+      },
+      {
+        "week": 14,
+        "opponent": "Auburn",
+        "value": 0.3424657534246575
+      },
+      {
+        "week": 15,
+        "opponent": "Georgia",
+        "value": 0.29310344827586204
+      }
+    ]
+  },
+  "fieldPosition": {
+    "available": true,
+    "averageStart": 69.7,
+    "rank": {
+      "rank": 39,
+      "total": 136,
+      "percentile": 71.85185185185186
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "Florida State",
+        "value": 83.5
+      },
+      {
+        "week": 2,
+        "opponent": "UL Monroe",
+        "value": 51.90909090909091
+      },
+      {
+        "week": 3,
+        "opponent": "Wisconsin",
+        "value": 76.33333333333333
+      },
+      {
+        "week": 5,
+        "opponent": "Georgia",
+        "value": 73.7
+      },
+      {
+        "week": 6,
+        "opponent": "Vanderbilt",
+        "value": 75.55555555555556
+      },
+      {
+        "week": 7,
+        "opponent": "Missouri",
+        "value": 63.27272727272727
+      },
+      {
+        "week": 8,
+        "opponent": "Tennessee",
+        "value": 80.33333333333333
+      },
+      {
+        "week": 9,
+        "opponent": "South Carolina",
+        "value": 69.9090909090909
+      },
+      {
+        "week": 11,
+        "opponent": "LSU",
+        "value": 64.0909090909091
+      },
+      {
+        "week": 12,
+        "opponent": "Oklahoma",
+        "value": 79.81818181818181
+      },
+      {
+        "week": 13,
+        "opponent": "Eastern Illinois",
+        "value": 55.916666666666664
+      },
+      {
+        "week": 14,
+        "opponent": "Auburn",
+        "value": 67.16666666666667
+      },
+      {
+        "week": 15,
+        "opponent": "Georgia",
+        "value": 82.75
+      }
+    ]
+  },
+  "finishingDrives": {
+    "available": true,
+    "scoringOpportunities": 95,
+    "pointsPerOpportunity": 4.042105263157895,
+    "leagueAveragePointsPerOpportunity": 3.7441335345409583,
+    "rank": {
+      "rank": 38,
+      "total": 136,
+      "percentile": 72.5925925925926
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "Florida State",
+        "value": 2.8333333333333335
+      },
+      {
+        "week": 2,
+        "opponent": "UL Monroe",
+        "value": 6.636363636363637
+      },
+      {
+        "week": 3,
+        "opponent": "Wisconsin",
+        "value": 6.333333333333333
+      },
+      {
+        "week": 5,
+        "opponent": "Georgia",
+        "value": 4
+      },
+      {
+        "week": 6,
+        "opponent": "Vanderbilt",
+        "value": 3.75
+      },
+      {
+        "week": 7,
+        "opponent": "Missouri",
+        "value": 3.857142857142857
+      },
+      {
+        "week": 8,
+        "opponent": "Tennessee",
+        "value": 5.6
+      },
+      {
+        "week": 9,
+        "opponent": "South Carolina",
+        "value": 4.2
+      },
+      {
+        "week": 11,
+        "opponent": "LSU",
+        "value": 2.5
+      },
+      {
+        "week": 12,
+        "opponent": "Oklahoma",
+        "value": 5.25
+      },
+      {
+        "week": 13,
+        "opponent": "Eastern Illinois",
+        "value": 5.090909090909091
+      },
+      {
+        "week": 14,
+        "opponent": "Auburn",
+        "value": 5.4
+      },
+      {
+        "week": 15,
+        "opponent": "Georgia",
+        "value": 3.5
+      }
+    ]
+  },
+  "turnovers": {
+    "available": true,
+    "turnovers": 13,
+    "turnoversForced": 20,
+    "margin": 7,
+    "rank": {
+      "rank": 21,
+      "total": 136,
+      "percentile": 85.18518518518519
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "Florida State",
+        "value": 1
+      },
+      {
+        "week": 2,
+        "opponent": "UL Monroe",
+        "value": 3
+      },
+      {
+        "week": 3,
+        "opponent": "Wisconsin",
+        "value": 2
+      },
+      {
+        "week": 5,
+        "opponent": "Georgia",
+        "value": 1
+      },
+      {
+        "week": 6,
+        "opponent": "Vanderbilt",
+        "value": 1
+      },
+      {
+        "week": 7,
+        "opponent": "Missouri",
+        "value": 1
+      },
+      {
+        "week": 8,
+        "opponent": "Tennessee",
+        "value": 0
+      },
+      {
+        "week": 9,
+        "opponent": "South Carolina",
+        "value": 0
+      },
+      {
+        "week": 11,
+        "opponent": "LSU",
+        "value": 1
+      },
+      {
+        "week": 12,
+        "opponent": "Oklahoma",
+        "value": -3
+      },
+      {
+        "week": 13,
+        "opponent": "Eastern Illinois",
+        "value": -1
+      },
+      {
+        "week": 14,
+        "opponent": "Auburn",
+        "value": 2
+      },
+      {
+        "week": 15,
+        "opponent": "Georgia",
+        "value": -1
+      }
+    ]
+  }
+}

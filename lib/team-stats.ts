@@ -1,5 +1,8 @@
 import "server-only";
 
+import { readFileSync } from "node:fs";
+import path from "node:path";
+
 import {
   getDrives,
   getGameAdvancedSeries,
@@ -404,6 +407,25 @@ function buildTurnovers(
   };
 }
 
+/** Last season whose numbers are final and won't change again. Payloads for
+ * this year and earlier are served from the static snapshots in
+ * data/team-stats/ (see scripts/generate-season-snapshots.ts) instead of
+ * hitting CFBD, since re-fetching a completed season on every request/cold
+ * start bought nothing but latency and rate-limit risk. */
+const LAST_STATIC_SEASON = 2025;
+
+function readSnapshot(team: string, year: number): TeamStatsPayload | null {
+  if (year > LAST_STATIC_SEASON) return null;
+  try {
+    const filePath = path.join(process.cwd(), "data", "team-stats", `${team}-${year}.json`);
+    return JSON.parse(readFileSync(filePath, "utf-8")) as TeamStatsPayload;
+  } catch {
+    // No snapshot for this team/year (e.g. a team outside the two we track
+    // historically) — fall through to a live CFBD fetch below.
+    return null;
+  }
+}
+
 /**
  * Builds the full team-stats payload for one team/year. Each unique CFBD
  * endpoint+params combo is fetched exactly once here and shared across every
@@ -414,6 +436,9 @@ function buildTurnovers(
  * /api/team-stats route (for client-side team/year switches).
  */
 export async function getTeamStatsPayload(team: string, year: number): Promise<TeamStatsPayload> {
+  const snapshot = readSnapshot(team, year);
+  if (snapshot) return snapshot;
+
   const [
     games,
     teamReturning,

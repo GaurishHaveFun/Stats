@@ -1,0 +1,521 @@
+{
+  "team": "Alabama",
+  "year": 2022,
+  "gamesPlayed": 12,
+  "returningProduction": {
+    "available": true,
+    "percentPPA": 0.552,
+    "percentPassingPPA": 0.894,
+    "percentRushingPPA": 0.537,
+    "percentReceivingPPA": 0.306,
+    "usage": 0.586,
+    "rank": {
+      "rank": 73,
+      "total": 130,
+      "percentile": 44.18604651162791
+    }
+  },
+  "passingDowns": {
+    "available": true,
+    "successRate": 0.39923954372623577,
+    "standardDownsSuccessRate": 0.5031545741324921,
+    "rank": {
+      "rank": 3,
+      "total": 131,
+      "percentile": 98.46153846153847
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "Utah State",
+        "value": 0.5294117647058824
+      },
+      {
+        "week": 2,
+        "opponent": "Texas",
+        "value": 0.3157894736842105
+      },
+      {
+        "week": 3,
+        "opponent": "UL Monroe",
+        "value": 0.4666666666666667
+      },
+      {
+        "week": 4,
+        "opponent": "Vanderbilt",
+        "value": 0.4117647058823529
+      },
+      {
+        "week": 5,
+        "opponent": "Arkansas",
+        "value": 0.5
+      },
+      {
+        "week": 6,
+        "opponent": "Texas A&M",
+        "value": 0.391304347826087
+      },
+      {
+        "week": 7,
+        "opponent": "Tennessee",
+        "value": 0.4782608695652174
+      },
+      {
+        "week": 8,
+        "opponent": "Mississippi State",
+        "value": 0.2692307692307692
+      },
+      {
+        "week": 10,
+        "opponent": "LSU",
+        "value": 0.25806451612903225
+      },
+      {
+        "week": 11,
+        "opponent": "Ole Miss",
+        "value": 0.38095238095238093
+      },
+      {
+        "week": 12,
+        "opponent": "Austin Peay",
+        "value": 0.375
+      },
+      {
+        "week": 13,
+        "opponent": "Auburn",
+        "value": 0.6
+      }
+    ]
+  },
+  "powerSuccess": {
+    "available": true,
+    "successRate": 0.7222222222222222,
+    "rank": {
+      "rank": 72,
+      "total": 131,
+      "percentile": 45.38461538461539
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "Utah State",
+        "value": 1
+      },
+      {
+        "week": 2,
+        "opponent": "Texas",
+        "value": 0.3333333333333333
+      },
+      {
+        "week": 3,
+        "opponent": "UL Monroe",
+        "value": 0.5
+      },
+      {
+        "week": 4,
+        "opponent": "Vanderbilt",
+        "value": 0.6
+      },
+      {
+        "week": 5,
+        "opponent": "Arkansas",
+        "value": 0.8
+      },
+      {
+        "week": 6,
+        "opponent": "Texas A&M",
+        "value": 0
+      },
+      {
+        "week": 7,
+        "opponent": "Tennessee",
+        "value": 1
+      },
+      {
+        "week": 8,
+        "opponent": "Mississippi State",
+        "value": 0.3333333333333333
+      },
+      {
+        "week": 10,
+        "opponent": "LSU",
+        "value": 0.7142857142857143
+      },
+      {
+        "week": 11,
+        "opponent": "Ole Miss",
+        "value": 0.8333333333333334
+      },
+      {
+        "week": 12,
+        "opponent": "Austin Peay",
+        "value": 0.8
+      },
+      {
+        "week": 13,
+        "opponent": "Auburn",
+        "value": 1
+      }
+    ]
+  },
+  "explosiveness": {
+    "available": true,
+    "explosiveness": 1.3564059739988616,
+    "leagueAverage": 1.2482487772199733,
+    "rank": {
+      "rank": 16,
+      "total": 131,
+      "percentile": 88.46153846153845
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "Utah State",
+        "value": 1.4183748211868092
+      },
+      {
+        "week": 2,
+        "opponent": "Texas",
+        "value": 1.297907287585786
+      },
+      {
+        "week": 3,
+        "opponent": "UL Monroe",
+        "value": 1.2335444096006198
+      },
+      {
+        "week": 4,
+        "opponent": "Vanderbilt",
+        "value": 1.413282287965503
+      },
+      {
+        "week": 5,
+        "opponent": "Arkansas",
+        "value": 1.9283563662951029
+      },
+      {
+        "week": 6,
+        "opponent": "Texas A&M",
+        "value": 1.190598957258243
+      },
+      {
+        "week": 7,
+        "opponent": "Tennessee",
+        "value": 1.3303047228898988
+      },
+      {
+        "week": 8,
+        "opponent": "Mississippi State",
+        "value": 1.6121065552724232
+      },
+      {
+        "week": 10,
+        "opponent": "LSU",
+        "value": 1.4634001471420472
+      },
+      {
+        "week": 11,
+        "opponent": "Ole Miss",
+        "value": 0.9179564801804356
+      },
+      {
+        "week": 12,
+        "opponent": "Austin Peay",
+        "value": 1.0498011321347513
+      },
+      {
+        "week": 13,
+        "opponent": "Auburn",
+        "value": 1.3050577310916982
+      }
+    ]
+  },
+  "efficiency": {
+    "available": true,
+    "successRate": 0.47268673355629875,
+    "rank": {
+      "rank": 22,
+      "total": 131,
+      "percentile": 83.84615384615385
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "Utah State",
+        "value": 0.5416666666666666
+      },
+      {
+        "week": 2,
+        "opponent": "Texas",
+        "value": 0.4126984126984127
+      },
+      {
+        "week": 3,
+        "opponent": "UL Monroe",
+        "value": 0.5409836065573771
+      },
+      {
+        "week": 4,
+        "opponent": "Vanderbilt",
+        "value": 0.5324675324675324
+      },
+      {
+        "week": 5,
+        "opponent": "Arkansas",
+        "value": 0.453125
+      },
+      {
+        "week": 6,
+        "opponent": "Texas A&M",
+        "value": 0.4142857142857143
+      },
+      {
+        "week": 7,
+        "opponent": "Tennessee",
+        "value": 0.5180722891566265
+      },
+      {
+        "week": 8,
+        "opponent": "Mississippi State",
+        "value": 0.328125
+      },
+      {
+        "week": 10,
+        "opponent": "LSU",
+        "value": 0.37037037037037035
+      },
+      {
+        "week": 11,
+        "opponent": "Ole Miss",
+        "value": 0.4264705882352941
+      },
+      {
+        "week": 12,
+        "opponent": "Austin Peay",
+        "value": 0.56
+      },
+      {
+        "week": 13,
+        "opponent": "Auburn",
+        "value": 0.578125
+      }
+    ]
+  },
+  "fieldPosition": {
+    "available": true,
+    "averageStart": 68.8,
+    "rank": {
+      "rank": 23,
+      "total": 131,
+      "percentile": 83.07692307692308
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "Utah State",
+        "value": 69.76923076923077
+      },
+      {
+        "week": 2,
+        "opponent": "Texas",
+        "value": 76.0909090909091
+      },
+      {
+        "week": 3,
+        "opponent": "UL Monroe",
+        "value": 60.833333333333336
+      },
+      {
+        "week": 4,
+        "opponent": "Vanderbilt",
+        "value": 67.08333333333333
+      },
+      {
+        "week": 5,
+        "opponent": "Arkansas",
+        "value": 68.13333333333334
+      },
+      {
+        "week": 6,
+        "opponent": "Texas A&M",
+        "value": 69.5
+      },
+      {
+        "week": 7,
+        "opponent": "Tennessee",
+        "value": 74.54545454545455
+      },
+      {
+        "week": 8,
+        "opponent": "Mississippi State",
+        "value": 63.916666666666664
+      },
+      {
+        "week": 10,
+        "opponent": "LSU",
+        "value": 74.66666666666667
+      },
+      {
+        "week": 11,
+        "opponent": "Ole Miss",
+        "value": 65.61538461538461
+      },
+      {
+        "week": 12,
+        "opponent": "Austin Peay",
+        "value": 71
+      },
+      {
+        "week": 13,
+        "opponent": "Auburn",
+        "value": 65.08333333333333
+      }
+    ]
+  },
+  "finishingDrives": {
+    "available": true,
+    "scoringOpportunities": 96,
+    "pointsPerOpportunity": 4.78125,
+    "leagueAveragePointsPerOpportunity": 3.8118899288027244,
+    "rank": {
+      "rank": 4,
+      "total": 131,
+      "percentile": 97.6923076923077
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "Utah State",
+        "value": 6.111111111111111
+      },
+      {
+        "week": 2,
+        "opponent": "Texas",
+        "value": 4
+      },
+      {
+        "week": 3,
+        "opponent": "UL Monroe",
+        "value": 4.666666666666667
+      },
+      {
+        "week": 4,
+        "opponent": "Vanderbilt",
+        "value": 5.777777777777778
+      },
+      {
+        "week": 5,
+        "opponent": "Arkansas",
+        "value": 5.444444444444445
+      },
+      {
+        "week": 6,
+        "opponent": "Texas A&M",
+        "value": 4
+      },
+      {
+        "week": 7,
+        "opponent": "Tennessee",
+        "value": 4.555555555555555
+      },
+      {
+        "week": 8,
+        "opponent": "Mississippi State",
+        "value": 5
+      },
+      {
+        "week": 10,
+        "opponent": "LSU",
+        "value": 4.285714285714286
+      },
+      {
+        "week": 11,
+        "opponent": "Ole Miss",
+        "value": 5
+      },
+      {
+        "week": 12,
+        "opponent": "Austin Peay",
+        "value": 4.25
+      },
+      {
+        "week": 13,
+        "opponent": "Auburn",
+        "value": 6.125
+      }
+    ]
+  },
+  "turnovers": {
+    "available": true,
+    "turnovers": 16,
+    "turnoversForced": 14,
+    "margin": -2,
+    "rank": {
+      "rank": 80,
+      "total": 131,
+      "percentile": 39.23076923076923
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "Utah State",
+        "value": -1
+      },
+      {
+        "week": 2,
+        "opponent": "Texas",
+        "value": 0
+      },
+      {
+        "week": 3,
+        "opponent": "UL Monroe",
+        "value": -1
+      },
+      {
+        "week": 4,
+        "opponent": "Vanderbilt",
+        "value": -1
+      },
+      {
+        "week": 5,
+        "opponent": "Arkansas",
+        "value": 0
+      },
+      {
+        "week": 6,
+        "opponent": "Texas A&M",
+        "value": -3
+      },
+      {
+        "week": 7,
+        "opponent": "Tennessee",
+        "value": 1
+      },
+      {
+        "week": 8,
+        "opponent": "Mississippi State",
+        "value": 1
+      },
+      {
+        "week": 10,
+        "opponent": "LSU",
+        "value": -1
+      },
+      {
+        "week": 11,
+        "opponent": "Ole Miss",
+        "value": 0
+      },
+      {
+        "week": 12,
+        "opponent": "Austin Peay",
+        "value": 0
+      },
+      {
+        "week": 13,
+        "opponent": "Auburn",
+        "value": 1
+      }
+    ]
+  }
+}

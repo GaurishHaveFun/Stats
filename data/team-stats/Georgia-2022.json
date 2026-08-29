@@ -1,0 +1,556 @@
+{
+  "team": "Georgia",
+  "year": 2022,
+  "gamesPlayed": 13,
+  "returningProduction": {
+    "available": true,
+    "percentPPA": 0.683,
+    "percentPassingPPA": 0.768,
+    "percentRushingPPA": 0.475,
+    "percentReceivingPPA": 0.714,
+    "usage": 0.63,
+    "rank": {
+      "rank": 43,
+      "total": 130,
+      "percentile": 67.44186046511628
+    }
+  },
+  "passingDowns": {
+    "available": true,
+    "successRate": 0.436,
+    "standardDownsSuccessRate": 0.5602027883396705,
+    "rank": {
+      "rank": 2,
+      "total": 131,
+      "percentile": 99.23076923076923
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "Oregon",
+        "value": 0.5833333333333334
+      },
+      {
+        "week": 2,
+        "opponent": "Samford",
+        "value": 0.3333333333333333
+      },
+      {
+        "week": 3,
+        "opponent": "South Carolina",
+        "value": 0.4444444444444444
+      },
+      {
+        "week": 4,
+        "opponent": "Kent State",
+        "value": 0.5333333333333333
+      },
+      {
+        "week": 5,
+        "opponent": "Missouri",
+        "value": 0.4583333333333333
+      },
+      {
+        "week": 6,
+        "opponent": "Auburn",
+        "value": 0.3
+      },
+      {
+        "week": 7,
+        "opponent": "Vanderbilt",
+        "value": 0.4117647058823529
+      },
+      {
+        "week": 9,
+        "opponent": "Florida",
+        "value": 0.5
+      },
+      {
+        "week": 10,
+        "opponent": "Tennessee",
+        "value": 0.3684210526315789
+      },
+      {
+        "week": 11,
+        "opponent": "Mississippi State",
+        "value": 0.47058823529411764
+      },
+      {
+        "week": 12,
+        "opponent": "Kentucky",
+        "value": 0.5
+      },
+      {
+        "week": 13,
+        "opponent": "Georgia Tech",
+        "value": 0.3333333333333333
+      },
+      {
+        "week": 14,
+        "opponent": "LSU",
+        "value": 0.35294117647058826
+      }
+    ]
+  },
+  "powerSuccess": {
+    "available": true,
+    "successRate": 0.7052631578947368,
+    "rank": {
+      "rank": 89,
+      "total": 131,
+      "percentile": 32.30769230769231
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "Oregon",
+        "value": 1
+      },
+      {
+        "week": 2,
+        "opponent": "Samford",
+        "value": 0.625
+      },
+      {
+        "week": 3,
+        "opponent": "South Carolina",
+        "value": 1
+      },
+      {
+        "week": 4,
+        "opponent": "Kent State",
+        "value": 0.6666666666666666
+      },
+      {
+        "week": 5,
+        "opponent": "Missouri",
+        "value": 0.8888888888888888
+      },
+      {
+        "week": 6,
+        "opponent": "Auburn",
+        "value": 0.8888888888888888
+      },
+      {
+        "week": 7,
+        "opponent": "Vanderbilt",
+        "value": 0.8
+      },
+      {
+        "week": 9,
+        "opponent": "Florida",
+        "value": 0.7
+      },
+      {
+        "week": 10,
+        "opponent": "Tennessee",
+        "value": 1
+      },
+      {
+        "week": 11,
+        "opponent": "Mississippi State",
+        "value": 0.14285714285714285
+      },
+      {
+        "week": 12,
+        "opponent": "Kentucky",
+        "value": 0.42857142857142855
+      },
+      {
+        "week": 13,
+        "opponent": "Georgia Tech",
+        "value": 0.6
+      },
+      {
+        "week": 14,
+        "opponent": "LSU",
+        "value": 0.8
+      }
+    ]
+  },
+  "explosiveness": {
+    "available": true,
+    "explosiveness": 1.209900753464401,
+    "leagueAverage": 1.2482487772199733,
+    "rank": {
+      "rank": 88,
+      "total": 131,
+      "percentile": 33.07692307692307
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "Oregon",
+        "value": 1.4073684306682046
+      },
+      {
+        "week": 2,
+        "opponent": "Samford",
+        "value": 0.8433352882553741
+      },
+      {
+        "week": 3,
+        "opponent": "South Carolina",
+        "value": 0.9243388989308572
+      },
+      {
+        "week": 4,
+        "opponent": "Kent State",
+        "value": 0.9897700731899718
+      },
+      {
+        "week": 5,
+        "opponent": "Missouri",
+        "value": 1.0180266029323284
+      },
+      {
+        "week": 6,
+        "opponent": "Auburn",
+        "value": 1.2440340002735444
+      },
+      {
+        "week": 7,
+        "opponent": "Vanderbilt",
+        "value": 1.1743790979122608
+      },
+      {
+        "week": 9,
+        "opponent": "Florida",
+        "value": 1.5069230160582703
+      },
+      {
+        "week": 10,
+        "opponent": "Tennessee",
+        "value": 1.3465727821406492
+      },
+      {
+        "week": 11,
+        "opponent": "Mississippi State",
+        "value": 1.5978419462139248
+      },
+      {
+        "week": 12,
+        "opponent": "Kentucky",
+        "value": 0.870066247013288
+      },
+      {
+        "week": 13,
+        "opponent": "Georgia Tech",
+        "value": 1.2876899744111276
+      },
+      {
+        "week": 14,
+        "opponent": "LSU",
+        "value": 1.2807481179082307
+      }
+    ]
+  },
+  "efficiency": {
+    "available": true,
+    "successRate": 0.5303176130895092,
+    "rank": {
+      "rank": 3,
+      "total": 131,
+      "percentile": 98.46153846153847
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "Oregon",
+        "value": 0.6415094339622641
+      },
+      {
+        "week": 2,
+        "opponent": "Samford",
+        "value": 0.5675675675675675
+      },
+      {
+        "week": 3,
+        "opponent": "South Carolina",
+        "value": 0.7076923076923077
+      },
+      {
+        "week": 4,
+        "opponent": "Kent State",
+        "value": 0.5974025974025974
+      },
+      {
+        "week": 5,
+        "opponent": "Missouri",
+        "value": 0.4936708860759494
+      },
+      {
+        "week": 6,
+        "opponent": "Auburn",
+        "value": 0.5070422535211268
+      },
+      {
+        "week": 7,
+        "opponent": "Vanderbilt",
+        "value": 0.5822784810126582
+      },
+      {
+        "week": 9,
+        "opponent": "Florida",
+        "value": 0.48717948717948717
+      },
+      {
+        "week": 10,
+        "opponent": "Tennessee",
+        "value": 0.43548387096774194
+      },
+      {
+        "week": 11,
+        "opponent": "Mississippi State",
+        "value": 0.44285714285714284
+      },
+      {
+        "week": 12,
+        "opponent": "Kentucky",
+        "value": 0.5076923076923077
+      },
+      {
+        "week": 13,
+        "opponent": "Georgia Tech",
+        "value": 0.4262295081967213
+      },
+      {
+        "week": 14,
+        "opponent": "LSU",
+        "value": 0.4931506849315068
+      }
+    ]
+  },
+  "fieldPosition": {
+    "available": true,
+    "averageStart": 68.3,
+    "rank": {
+      "rank": 14,
+      "total": 131,
+      "percentile": 90
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "Oregon",
+        "value": 78.33333333333333
+      },
+      {
+        "week": 2,
+        "opponent": "Samford",
+        "value": 64.16666666666667
+      },
+      {
+        "week": 3,
+        "opponent": "South Carolina",
+        "value": 77.9090909090909
+      },
+      {
+        "week": 4,
+        "opponent": "Kent State",
+        "value": 68.6
+      },
+      {
+        "week": 5,
+        "opponent": "Missouri",
+        "value": 75.75
+      },
+      {
+        "week": 6,
+        "opponent": "Auburn",
+        "value": 61.857142857142854
+      },
+      {
+        "week": 7,
+        "opponent": "Vanderbilt",
+        "value": 67.54545454545455
+      },
+      {
+        "week": 9,
+        "opponent": "Florida",
+        "value": 72.64285714285714
+      },
+      {
+        "week": 10,
+        "opponent": "Tennessee",
+        "value": 65.08333333333333
+      },
+      {
+        "week": 11,
+        "opponent": "Mississippi State",
+        "value": 71.76923076923077
+      },
+      {
+        "week": 12,
+        "opponent": "Kentucky",
+        "value": 67.22222222222223
+      },
+      {
+        "week": 13,
+        "opponent": "Georgia Tech",
+        "value": 58.416666666666664
+      },
+      {
+        "week": 14,
+        "opponent": "LSU",
+        "value": 70.07692307692308
+      }
+    ]
+  },
+  "finishingDrives": {
+    "available": true,
+    "scoringOpportunities": 116,
+    "pointsPerOpportunity": 4.7155172413793105,
+    "leagueAveragePointsPerOpportunity": 3.8118899288027244,
+    "rank": {
+      "rank": 7,
+      "total": 131,
+      "percentile": 95.38461538461539
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "Oregon",
+        "value": 7
+      },
+      {
+        "week": 2,
+        "opponent": "Samford",
+        "value": 4.125
+      },
+      {
+        "week": 3,
+        "opponent": "South Carolina",
+        "value": 6
+      },
+      {
+        "week": 4,
+        "opponent": "Kent State",
+        "value": 4.111111111111111
+      },
+      {
+        "week": 5,
+        "opponent": "Missouri",
+        "value": 3.8333333333333335
+      },
+      {
+        "week": 6,
+        "opponent": "Auburn",
+        "value": 5.25
+      },
+      {
+        "week": 7,
+        "opponent": "Vanderbilt",
+        "value": 6.111111111111111
+      },
+      {
+        "week": 9,
+        "opponent": "Florida",
+        "value": 6
+      },
+      {
+        "week": 10,
+        "opponent": "Tennessee",
+        "value": 4
+      },
+      {
+        "week": 11,
+        "opponent": "Mississippi State",
+        "value": 6.428571428571429
+      },
+      {
+        "week": 12,
+        "opponent": "Kentucky",
+        "value": 3.25
+      },
+      {
+        "week": 13,
+        "opponent": "Georgia Tech",
+        "value": 3.7
+      },
+      {
+        "week": 14,
+        "opponent": "LSU",
+        "value": 4.666666666666667
+      }
+    ]
+  },
+  "turnovers": {
+    "available": true,
+    "turnovers": 17,
+    "turnoversForced": 19,
+    "margin": 2,
+    "rank": {
+      "rank": 56,
+      "total": 131,
+      "percentile": 57.692307692307686
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "Oregon",
+        "value": 2
+      },
+      {
+        "week": 2,
+        "opponent": "Samford",
+        "value": 1
+      },
+      {
+        "week": 3,
+        "opponent": "South Carolina",
+        "value": 3
+      },
+      {
+        "week": 4,
+        "opponent": "Kent State",
+        "value": -2
+      },
+      {
+        "week": 5,
+        "opponent": "Missouri",
+        "value": -2
+      },
+      {
+        "week": 6,
+        "opponent": "Auburn",
+        "value": 0
+      },
+      {
+        "week": 7,
+        "opponent": "Vanderbilt",
+        "value": 1
+      },
+      {
+        "week": 9,
+        "opponent": "Florida",
+        "value": -3
+      },
+      {
+        "week": 10,
+        "opponent": "Tennessee",
+        "value": 0
+      },
+      {
+        "week": 11,
+        "opponent": "Mississippi State",
+        "value": -2
+      },
+      {
+        "week": 12,
+        "opponent": "Kentucky",
+        "value": 0
+      },
+      {
+        "week": 13,
+        "opponent": "Georgia Tech",
+        "value": 0
+      },
+      {
+        "week": 14,
+        "opponent": "LSU",
+        "value": 2
+      }
+    ]
+  }
+}

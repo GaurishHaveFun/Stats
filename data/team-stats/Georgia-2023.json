@@ -1,0 +1,556 @@
+{
+  "team": "Georgia",
+  "year": 2023,
+  "gamesPlayed": 13,
+  "returningProduction": {
+    "available": true,
+    "percentPPA": 0.43,
+    "percentPassingPPA": 0.178,
+    "percentRushingPPA": 0.532,
+    "percentReceivingPPA": 0.59,
+    "usage": 0.446,
+    "rank": {
+      "rank": 82,
+      "total": 131,
+      "percentile": 37.69230769230769
+    }
+  },
+  "passingDowns": {
+    "available": true,
+    "successRate": 0.44583333333333336,
+    "standardDownsSuccessRate": 0.5524475524475524,
+    "rank": {
+      "rank": 1,
+      "total": 133,
+      "percentile": 100
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "UT Martin",
+        "value": 0.375
+      },
+      {
+        "week": 2,
+        "opponent": "Ball State",
+        "value": 0.4375
+      },
+      {
+        "week": 3,
+        "opponent": "South Carolina",
+        "value": 0.46153846153846156
+      },
+      {
+        "week": 4,
+        "opponent": "UAB",
+        "value": 0.5
+      },
+      {
+        "week": 5,
+        "opponent": "Auburn",
+        "value": 0.391304347826087
+      },
+      {
+        "week": 6,
+        "opponent": "Kentucky",
+        "value": 0.42857142857142855
+      },
+      {
+        "week": 7,
+        "opponent": "Vanderbilt",
+        "value": 0.5
+      },
+      {
+        "week": 9,
+        "opponent": "Florida",
+        "value": 0.47368421052631576
+      },
+      {
+        "week": 10,
+        "opponent": "Missouri",
+        "value": 0.36
+      },
+      {
+        "week": 11,
+        "opponent": "Ole Miss",
+        "value": 0.6
+      },
+      {
+        "week": 12,
+        "opponent": "Tennessee",
+        "value": 0.44
+      },
+      {
+        "week": 13,
+        "opponent": "Georgia Tech",
+        "value": 0.4
+      },
+      {
+        "week": 14,
+        "opponent": "Alabama",
+        "value": 0.2727272727272727
+      }
+    ]
+  },
+  "powerSuccess": {
+    "available": true,
+    "successRate": 0.7662337662337663,
+    "rank": {
+      "rank": 40,
+      "total": 133,
+      "percentile": 70.45454545454545
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "UT Martin",
+        "value": 1
+      },
+      {
+        "week": 2,
+        "opponent": "Ball State",
+        "value": 0.8
+      },
+      {
+        "week": 3,
+        "opponent": "South Carolina",
+        "value": 0.5555555555555556
+      },
+      {
+        "week": 4,
+        "opponent": "UAB",
+        "value": 0.8888888888888888
+      },
+      {
+        "week": 5,
+        "opponent": "Auburn",
+        "value": 0.6666666666666666
+      },
+      {
+        "week": 6,
+        "opponent": "Kentucky",
+        "value": 0.5
+      },
+      {
+        "week": 7,
+        "opponent": "Vanderbilt",
+        "value": 0.7777777777777778
+      },
+      {
+        "week": 9,
+        "opponent": "Florida",
+        "value": 0.75
+      },
+      {
+        "week": 10,
+        "opponent": "Missouri",
+        "value": 1
+      },
+      {
+        "week": 11,
+        "opponent": "Ole Miss",
+        "value": 0.875
+      },
+      {
+        "week": 12,
+        "opponent": "Tennessee",
+        "value": 1
+      },
+      {
+        "week": 13,
+        "opponent": "Georgia Tech",
+        "value": 1
+      },
+      {
+        "week": 14,
+        "opponent": "Alabama",
+        "value": 0.5
+      }
+    ]
+  },
+  "explosiveness": {
+    "available": true,
+    "explosiveness": 1.2475783051671294,
+    "leagueAverage": 1.260575732287626,
+    "rank": {
+      "rank": 82,
+      "total": 133,
+      "percentile": 38.63636363636363
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "UT Martin",
+        "value": 1.3943896019935724
+      },
+      {
+        "week": 2,
+        "opponent": "Ball State",
+        "value": 1.2781956282505915
+      },
+      {
+        "week": 3,
+        "opponent": "South Carolina",
+        "value": 0.8897823096406049
+      },
+      {
+        "week": 4,
+        "opponent": "UAB",
+        "value": 1.1876846731164539
+      },
+      {
+        "week": 5,
+        "opponent": "Auburn",
+        "value": 1.4392862022094206
+      },
+      {
+        "week": 6,
+        "opponent": "Kentucky",
+        "value": 1.1916519180612046
+      },
+      {
+        "week": 7,
+        "opponent": "Vanderbilt",
+        "value": 1.2340148560527204
+      },
+      {
+        "week": 9,
+        "opponent": "Florida",
+        "value": 1.5508805512059376
+      },
+      {
+        "week": 10,
+        "opponent": "Missouri",
+        "value": 1.475194291308533
+      },
+      {
+        "week": 11,
+        "opponent": "Ole Miss",
+        "value": 1.1999481017720999
+      },
+      {
+        "week": 12,
+        "opponent": "Tennessee",
+        "value": 1.3974531757436797
+      },
+      {
+        "week": 13,
+        "opponent": "Georgia Tech",
+        "value": 0.9618086009730057
+      },
+      {
+        "week": 14,
+        "opponent": "Alabama",
+        "value": 1.0478953558412423
+      }
+    ]
+  },
+  "efficiency": {
+    "available": true,
+    "successRate": 0.5256544502617801,
+    "rank": {
+      "rank": 3,
+      "total": 133,
+      "percentile": 98.48484848484848
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "UT Martin",
+        "value": 0.4714285714285714
+      },
+      {
+        "week": 2,
+        "opponent": "Ball State",
+        "value": 0.4918032786885246
+      },
+      {
+        "week": 3,
+        "opponent": "South Carolina",
+        "value": 0.5641025641025641
+      },
+      {
+        "week": 4,
+        "opponent": "UAB",
+        "value": 0.5921052631578947
+      },
+      {
+        "week": 5,
+        "opponent": "Auburn",
+        "value": 0.4444444444444444
+      },
+      {
+        "week": 6,
+        "opponent": "Kentucky",
+        "value": 0.6027397260273972
+      },
+      {
+        "week": 7,
+        "opponent": "Vanderbilt",
+        "value": 0.5064935064935064
+      },
+      {
+        "week": 9,
+        "opponent": "Florida",
+        "value": 0.45454545454545453
+      },
+      {
+        "week": 10,
+        "opponent": "Missouri",
+        "value": 0.38461538461538464
+      },
+      {
+        "week": 11,
+        "opponent": "Ole Miss",
+        "value": 0.6666666666666666
+      },
+      {
+        "week": 12,
+        "opponent": "Tennessee",
+        "value": 0.4788732394366197
+      },
+      {
+        "week": 13,
+        "opponent": "Georgia Tech",
+        "value": 0.6101694915254238
+      },
+      {
+        "week": 14,
+        "opponent": "Alabama",
+        "value": 0.4666666666666667
+      }
+    ]
+  },
+  "fieldPosition": {
+    "available": true,
+    "averageStart": 70.9,
+    "rank": {
+      "rank": 81,
+      "total": 133,
+      "percentile": 39.39393939393939
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "UT Martin",
+        "value": 78.83333333333333
+      },
+      {
+        "week": 2,
+        "opponent": "Ball State",
+        "value": 62.666666666666664
+      },
+      {
+        "week": 3,
+        "opponent": "South Carolina",
+        "value": 67.54545454545455
+      },
+      {
+        "week": 4,
+        "opponent": "UAB",
+        "value": 72.33333333333333
+      },
+      {
+        "week": 5,
+        "opponent": "Auburn",
+        "value": 73.81818181818181
+      },
+      {
+        "week": 6,
+        "opponent": "Kentucky",
+        "value": 71.18181818181819
+      },
+      {
+        "week": 7,
+        "opponent": "Vanderbilt",
+        "value": 73
+      },
+      {
+        "week": 9,
+        "opponent": "Florida",
+        "value": 67.41666666666667
+      },
+      {
+        "week": 10,
+        "opponent": "Missouri",
+        "value": 73.2
+      },
+      {
+        "week": 11,
+        "opponent": "Ole Miss",
+        "value": 70.54545454545455
+      },
+      {
+        "week": 12,
+        "opponent": "Tennessee",
+        "value": 72.9
+      },
+      {
+        "week": 13,
+        "opponent": "Georgia Tech",
+        "value": 64.88888888888889
+      },
+      {
+        "week": 14,
+        "opponent": "Alabama",
+        "value": 74.45454545454545
+      }
+    ]
+  },
+  "finishingDrives": {
+    "available": true,
+    "scoringOpportunities": 104,
+    "pointsPerOpportunity": 5.019230769230769,
+    "leagueAveragePointsPerOpportunity": 3.847669842366312,
+    "rank": {
+      "rank": 3,
+      "total": 133,
+      "percentile": 98.48484848484848
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "UT Martin",
+        "value": 5.857142857142857
+      },
+      {
+        "week": 2,
+        "opponent": "Ball State",
+        "value": 5.428571428571429
+      },
+      {
+        "week": 3,
+        "opponent": "South Carolina",
+        "value": 3
+      },
+      {
+        "week": 4,
+        "opponent": "UAB",
+        "value": 6.125
+      },
+      {
+        "week": 5,
+        "opponent": "Auburn",
+        "value": 4.5
+      },
+      {
+        "week": 6,
+        "opponent": "Kentucky",
+        "value": 5.333333333333333
+      },
+      {
+        "week": 7,
+        "opponent": "Vanderbilt",
+        "value": 4.625
+      },
+      {
+        "week": 9,
+        "opponent": "Florida",
+        "value": 5.125
+      },
+      {
+        "week": 10,
+        "opponent": "Missouri",
+        "value": 5
+      },
+      {
+        "week": 11,
+        "opponent": "Ole Miss",
+        "value": 5.777777777777778
+      },
+      {
+        "week": 12,
+        "opponent": "Tennessee",
+        "value": 6.333333333333333
+      },
+      {
+        "week": 13,
+        "opponent": "Georgia Tech",
+        "value": 4.428571428571429
+      },
+      {
+        "week": 14,
+        "opponent": "Alabama",
+        "value": 4.8
+      }
+    ]
+  },
+  "turnovers": {
+    "available": true,
+    "turnovers": 14,
+    "turnoversForced": 17,
+    "margin": 3,
+    "rank": {
+      "rank": 44,
+      "total": 133,
+      "percentile": 67.42424242424242
+    },
+    "series": [
+      {
+        "week": 1,
+        "opponent": "UT Martin",
+        "value": 1
+      },
+      {
+        "week": 2,
+        "opponent": "Ball State",
+        "value": 2
+      },
+      {
+        "week": 3,
+        "opponent": "South Carolina",
+        "value": 2
+      },
+      {
+        "week": 4,
+        "opponent": "UAB",
+        "value": -2
+      },
+      {
+        "week": 5,
+        "opponent": "Auburn",
+        "value": -1
+      },
+      {
+        "week": 6,
+        "opponent": "Kentucky",
+        "value": -1
+      },
+      {
+        "week": 7,
+        "opponent": "Vanderbilt",
+        "value": -1
+      },
+      {
+        "week": 9,
+        "opponent": "Florida",
+        "value": 1
+      },
+      {
+        "week": 10,
+        "opponent": "Missouri",
+        "value": 2
+      },
+      {
+        "week": 11,
+        "opponent": "Ole Miss",
+        "value": 0
+      },
+      {
+        "week": 12,
+        "opponent": "Tennessee",
+        "value": -1
+      },
+      {
+        "week": 13,
+        "opponent": "Georgia Tech",
+        "value": -2
+      },
+      {
+        "week": 14,
+        "opponent": "Alabama",
+        "value": -1
+      }
+    ]
+  }
+}
