@@ -1,0 +1,16 @@
+{
+  "efficiency": {
+    "player": "London Humphreys",
+    "position": "WR",
+    "metricLabel": "PPA/play",
+    "value": 1.348,
+    "detail": "22.9 total PPA this season (min. 5 to qualify)."
+  },
+  "turnovers": {
+    "player": "Daylen Everette",
+    "position": null,
+    "metricLabel": "takeaways",
+    "value": 4,
+    "detail": "Interceptions + fumble recoveries this season."
+  }
+}

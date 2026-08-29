@@ -1,0 +1,16 @@
+{
+  "efficiency": {
+    "player": "Isaiah Horton",
+    "position": "WR",
+    "metricLabel": "PPA/play",
+    "value": 0.971,
+    "detail": "55.4 total PPA this season (min. 5 to qualify)."
+  },
+  "turnovers": {
+    "player": "Brayson Hubbard",
+    "position": null,
+    "metricLabel": "takeaways",
+    "value": 4,
+    "detail": "Interceptions + fumble recoveries this season."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "efficiency": {
+    "player": "London Humphreys",
+    "position": "WR",
+    "metricLabel": "PPA/play",
+    "value": 0.695,
+    "detail": "18.8 total PPA this season (min. 5 to qualify)."
+  },
+  "turnovers": {
+    "player": "Ellis Robinson IV",
+    "position": null,
+    "metricLabel": "takeaways",
+    "value": 4,
+    "detail": "Interceptions + fumble recoveries this season."
+  }
+}

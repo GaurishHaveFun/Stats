@@ -163,6 +163,34 @@ export interface GamesTeamsRow {
   }[];
 }
 
+/** `/ppa/players/season?year=&team=` — one row per player. */
+export interface PlayerPPARow {
+  name: string;
+  position: string | null;
+  team: string;
+  conference: string | null;
+  averagePPA: {
+    all: number | null;
+    pass: number | null;
+    rush: number | null;
+    [key: string]: unknown;
+  };
+  totalPPA: {
+    all: number | null;
+    [key: string]: unknown;
+  };
+}
+
+/** `/stats/player/season?year=&team=&category=` — one row per (player, statName). */
+export interface PlayerSeasonStatRow {
+  player: string;
+  team: string;
+  conference: string | null;
+  category: string;
+  statType: string;
+  stat: string | number;
+}
+
 /* ------------------------------------------------------------------ */
 /* Derived dashboard payload (`/api/team-stats`)                       */
 /* ------------------------------------------------------------------ */
@@ -252,6 +280,21 @@ export interface TurnoversStat {
   series: SeriesPoint[];
 }
 
+/** One "leader" fact for a stat tile's player callout. */
+export interface PlayerHighlight {
+  player: string;
+  position: string | null;
+  metricLabel: string;
+  value: number;
+  /** Short human sentence for the modal, e.g. sample-size/qualification context. */
+  detail: string;
+}
+
+export interface PlayerHighlights {
+  efficiency: PlayerHighlight | null;
+  turnovers: PlayerHighlight | null;
+}
+
 export interface TeamStatsPayload {
   team: string;
   year: number;
@@ -264,6 +307,7 @@ export interface TeamStatsPayload {
   fieldPosition: FieldPositionStat;
   finishingDrives: FinishingDrivesStat;
   turnovers: TurnoversStat;
+  playerHighlights: PlayerHighlights | null;
 }
 
 /* ------------------------------------------------------------------ */

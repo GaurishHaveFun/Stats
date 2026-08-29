@@ -1,0 +1,16 @@
+{
+  "efficiency": {
+    "player": "Rara Thomas",
+    "position": "WR",
+    "metricLabel": "PPA/play",
+    "value": 1.305,
+    "detail": "33.9 total PPA this season (min. 5 to qualify)."
+  },
+  "turnovers": {
+    "player": "Tykee Smith",
+    "position": null,
+    "metricLabel": "takeaways",
+    "value": 4,
+    "detail": "Interceptions + fumble recoveries this season."
+  }
+}

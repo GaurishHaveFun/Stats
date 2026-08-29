@@ -420,6 +420,7 @@ export default function Dashboard({
           evidence={efficiencyEvidence}
           showGameTable
           accent="gold"
+          playerHighlight={data?.playerHighlights?.efficiency ?? null}
         />
 
         <StatTile
@@ -499,6 +500,7 @@ export default function Dashboard({
           evidence={turnoversEvidence}
           showGameTable
           accent="cyan"
+          playerHighlight={data?.playerHighlights?.turnovers ?? null}
         />
 
         <StatTile

@@ -1,0 +1,16 @@
+{
+  "efficiency": {
+    "player": "Jermaine Burton",
+    "position": "WR",
+    "metricLabel": "PPA/play",
+    "value": 1.05,
+    "detail": "59.8 total PPA this season (min. 5 to qualify)."
+  },
+  "turnovers": {
+    "player": "DeMarcco Hellams",
+    "position": null,
+    "metricLabel": "takeaways",
+    "value": 3,
+    "detail": "Interceptions + fumble recoveries this season."
+  }
+}

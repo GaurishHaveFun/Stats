@@ -1,0 +1,16 @@
+{
+  "efficiency": {
+    "player": "Jalen Hale",
+    "position": "WR",
+    "metricLabel": "PPA/play",
+    "value": 1.362,
+    "detail": "10.9 total PPA this season (min. 5 to qualify)."
+  },
+  "turnovers": {
+    "player": "Terrion Arnold",
+    "position": null,
+    "metricLabel": "takeaways",
+    "value": 5,
+    "detail": "Interceptions + fumble recoveries this season."
+  }
+}

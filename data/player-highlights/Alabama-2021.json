@@ -1,0 +1,16 @@
+{
+  "efficiency": {
+    "player": "Cameron Latu",
+    "position": "TE",
+    "metricLabel": "PPA/play",
+    "value": 1.246,
+    "detail": "43.6 total PPA this season (min. 5 to qualify)."
+  },
+  "turnovers": {
+    "player": "Jalyn Armour-Davis",
+    "position": null,
+    "metricLabel": "takeaways",
+    "value": 3,
+    "detail": "Interceptions + fumble recoveries this season."
+  }
+}

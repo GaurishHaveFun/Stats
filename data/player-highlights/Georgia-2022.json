@@ -1,0 +1,16 @@
+{
+  "efficiency": {
+    "player": "Dominick Blaylock",
+    "position": "WR",
+    "metricLabel": "PPA/play",
+    "value": 1.405,
+    "detail": "22.5 total PPA this season (min. 5 to qualify)."
+  },
+  "turnovers": {
+    "player": "Christopher Smith",
+    "position": null,
+    "metricLabel": "takeaways",
+    "value": 5,
+    "detail": "Interceptions + fumble recoveries this season."
+  }
+}

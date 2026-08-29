@@ -6,7 +6,7 @@ import EvidencePanel, { type EvidencePanelProps } from "@/components/EvidencePan
 import GameTrendChart from "@/components/GameTrendChart";
 import Modal from "@/components/Modal";
 import Sparkline from "@/components/Sparkline";
-import type { RankInfo, SeriesPoint } from "@/lib/types";
+import type { PlayerHighlight, RankInfo, SeriesPoint } from "@/lib/types";
 
 export type StatTileAccent = "gold" | "cyan";
 
@@ -32,6 +32,8 @@ export interface StatTileProps {
   showGameTable?: boolean;
   /** This tile's accent identity — drives sparkline color, expand icon, and rank badge tint. */
   accent: StatTileAccent;
+  /** The player who led this stat this season, if CFBD has a per-player equivalent for it. */
+  playerHighlight?: PlayerHighlight | null;
 }
 
 const ACCENT_VAR: Record<StatTileAccent, string> = {
@@ -52,6 +54,10 @@ function ordinal(n: number) {
     default:
       return `${n}th`;
   }
+}
+
+function formatHighlightValue(value: number) {
+  return Number.isInteger(value) ? String(value) : value.toFixed(2);
 }
 
 function formatSeriesValue(value: number, format: "percent" | "count" | "number") {
@@ -120,6 +126,7 @@ export default function StatTile({
   evidence,
   showGameTable = false,
   accent,
+  playerHighlight = null,
 }: StatTileProps) {
   const [open, setOpen] = useState(false);
 
@@ -184,6 +191,12 @@ export default function StatTile({
             {valueCaption ? (
               <div className="mt-1 text-xs text-[var(--text-muted)]">{valueCaption}</div>
             ) : null}
+            {playerHighlight ? (
+              <div className="mt-1 text-xs text-[var(--text-muted)]">
+                🏈 {playerHighlight.player} · {formatHighlightValue(playerHighlight.value)}{" "}
+                {playerHighlight.metricLabel}
+              </div>
+            ) : null}
 
             <div className="mt-3">
               {hasSeries ? (
@@ -212,6 +225,20 @@ export default function StatTile({
           >
             <div className="space-y-4">
               <p className="text-sm text-[var(--text-secondary)]">{explanation}</p>
+
+              {playerHighlight ? (
+                <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] p-3">
+                  <div className="text-xs font-medium text-[var(--text-muted)]">
+                    {team}&apos;s leader this season
+                  </div>
+                  <div className="mt-1 text-sm font-semibold text-[var(--foreground)]">
+                    {playerHighlight.player}
+                    {playerHighlight.position ? ` · ${playerHighlight.position}` : ""} —{" "}
+                    {formatHighlightValue(playerHighlight.value)} {playerHighlight.metricLabel}
+                  </div>
+                  <p className="mt-1 text-xs text-[var(--text-muted)]">{playerHighlight.detail}</p>
+                </div>
+              ) : null}
 
               {evidence ? (
                 <EvidencePanel {...evidence} />

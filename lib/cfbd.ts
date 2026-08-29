@@ -6,6 +6,8 @@ import type {
   Game,
   GameAdvancedStats,
   GamesTeamsRow,
+  PlayerPPARow,
+  PlayerSeasonStatRow,
   ReturningProduction,
   SeasonAdvancedStats,
   SeasonStatRow,
@@ -105,4 +107,18 @@ export async function getDrives(year: number, team: string): Promise<DriveRow[]>
  */
 export async function getGamesTeams(year: number, team: string): Promise<GamesTeamsRow[]> {
   return cfbdFetch<GamesTeamsRow[]>("/games/teams", { year, seasonType: "regular", team });
+}
+
+/** `/ppa/players/season?year=&team=` — per-player average PPA for the season. */
+export async function getPlayerPPASeason(year: number, team?: string): Promise<PlayerPPARow[]> {
+  return cfbdFetch<PlayerPPARow[]>("/ppa/players/season", { year, team });
+}
+
+/** `/stats/player/season?year=&team=&category=` — per-player season stats, one row per statType. */
+export async function getPlayerSeasonStats(
+  year: number,
+  team?: string,
+  category?: string,
+): Promise<PlayerSeasonStatRow[]> {
+  return cfbdFetch<PlayerSeasonStatRow[]>("/stats/player/season", { year, team, category });
 }

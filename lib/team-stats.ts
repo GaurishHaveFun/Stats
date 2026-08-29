@@ -12,6 +12,7 @@ import {
   getSeasonStats,
   getTeamGames,
 } from "@/lib/cfbd";
+import { readPlayerHighlights } from "@/lib/player-highlights";
 import type {
   DriveRow,
   EfficiencyStat,
@@ -437,7 +438,7 @@ function readSnapshot(team: string, year: number): TeamStatsPayload | null {
  */
 export async function getTeamStatsPayload(team: string, year: number): Promise<TeamStatsPayload> {
   const snapshot = readSnapshot(team, year);
-  if (snapshot) return snapshot;
+  if (snapshot) return { ...snapshot, playerHighlights: readPlayerHighlights(team, year) };
 
   const [
     games,
@@ -486,5 +487,6 @@ export async function getTeamStatsPayload(team: string, year: number): Promise<T
     fieldPosition,
     finishingDrives,
     turnovers,
+    playerHighlights: readPlayerHighlights(team, year),
   };
 }
